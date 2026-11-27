@@ -25,9 +25,6 @@ export interface ServiceCategory {
   tagline: string;
   /** Short summary used on the home page card. */
   summary: string;
-  icon: string;
-  /** Tags shown on the home page card. */
-  homeTags: string[];
   /** Label for the per-package CTA on /services. */
   cta: string;
   packages: ServicePackage[];
@@ -37,11 +34,9 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "infrastructure",
     title: "Infrastructure & Active Directory",
-    tagline: "Fixed-price. Delivered async. No mandatory calls.",
+    tagline: "Fixed price, fixed deliverables. Work happens async; calls are optional.",
     summary:
-      "AD health checks, GPO audits, cleanup sprints, print server consolidation, and M365 security hardening.",
-    icon: "⚙️",
-    homeTags: ["Active Directory", "GPO", "Windows Server", "M365"],
+      "Audits, cleanups and migrations for Active Directory, Group Policy, print servers and Microsoft 365.",
     cta: "Get started →",
     packages: [
       {
@@ -49,7 +44,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "AD Health Check + Triage Report",
         price: 199,
         meta: "2 days",
-        body: "Stale accounts, group membership anomalies, replication status, DNS gaps, GPO conflicts. Written report with prioritized remediation steps.",
+        body: "Stale accounts, group membership anomalies, replication status, DNS gaps and GPO conflicts, written up as a prioritized fix list.",
         tags: ["Active Directory", "PowerShell", "Windows Server"],
       },
       {
@@ -57,7 +52,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "GPO Audit + Recommendations",
         price: 299,
         meta: "3 days",
-        body: "Full audit of Group Policy Objects — redundant policies, conflicting settings, security baseline gaps. Documented findings with fix-or-accept guidance.",
+        body: "Every GPO reviewed for redundant policies, conflicting settings and security baseline gaps. Each finding comes with a fix-or-accept recommendation.",
         tags: ["GPO", "Active Directory", "Security"],
       },
       {
@@ -65,7 +60,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "AD Cleanup Sprint",
         price: 499,
         meta: "5 days",
-        body: "Stale object removal, account lifecycle fixes, OU restructuring, and documentation of what was done. Safe, staged, with a rollback plan.",
+        body: "Stale object removal, account lifecycle fixes and OU restructuring, staged with a rollback plan and a written record of every change.",
         tags: ["Active Directory", "PowerShell", "Cleanup"],
       },
       {
@@ -73,7 +68,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "Print Server Consolidation",
         price: 599,
         meta: "1 week",
-        body: "Migrate printers to a clean server, fix driver chaos, document the final state. One-time project with handoff runbook.",
+        body: "Printers moved to one clean server, drivers standardized, final state documented in a handoff runbook.",
         tags: ["Windows Server", "Print Services", "Migration"],
       },
       {
@@ -81,7 +76,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "M365 Security Hardening",
         price: 799,
         meta: "1 week",
-        body: "Conditional access baseline, MFA enforcement, Defender for Business config, Secure Score improvement. 10-user environments and up.",
+        body: "Conditional Access baseline, MFA enforcement, Defender for Business configuration and Secure Score improvement. For tenants with 10 or more users.",
         tags: ["M365", "Entra ID", "Security", "Intune"],
       },
     ],
@@ -89,11 +84,9 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "ai-automation",
     title: "AI & Workflow Automation",
-    tagline: "n8n, Claude API, Python. Built for your stack, not a demo.",
+    tagline: "n8n, the Claude API and Python, connected to the systems you already run.",
     summary:
-      "Claude and n8n wired into your existing ops pipeline: classify, summarize, route, draft. Plus Claude Code setup reviews.",
-    icon: "🤖",
-    homeTags: ["n8n", "Claude API", "Python", "Workflows"],
+      "n8n workflows that triage, summarize and route tickets, alerts and email with Claude, plus reviews of Claude Code setups.",
     cta: "Get started →",
     packages: [
       {
@@ -101,7 +94,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "AI Workflow Integration",
         price: 500,
         from: true,
-        body: "Wire Claude, GPT, or open-source models into your existing ops pipeline using n8n. Summarize, classify, route, or draft — built to your workflow, not a generic chatbot.",
+        body: "Claude (or another model) added to an existing ops process through n8n: classify incoming work, summarize it, route it, draft replies. Scoped to one workflow at a time.",
         tags: ["n8n", "Claude API", "Python", "Automation"],
       },
       {
@@ -117,7 +110,7 @@ export const serviceCategories: ServiceCategory[] = [
         title: "Claude Code Optimization",
         price: 150,
         from: true,
-        body: "Review your current Claude setup — CLAUDE.md, prompts, MCP config, workflow structure — and show you the highest-leverage changes in a single session.",
+        body: "A review of your Claude Code setup (CLAUDE.md, prompts, MCP config, workflow structure) with the highest-impact changes, delivered in one session.",
         tags: ["Claude Code", "Prompt Engineering", "AI Workflows"],
       },
     ],
@@ -125,11 +118,9 @@ export const serviceCategories: ServiceCategory[] = [
   {
     id: "retainers",
     title: "Monthly Retainers",
-    tagline: "Regular eyes on your environment. Cancel anytime. First month is always a baseline month.",
+    tagline: "A set number of hours each month. The first month is a baseline audit. Cancel anytime.",
     summary:
-      "Recurring AD and M365 health checks, backup reviews, and automation tasks. Async updates, no mandatory calls.",
-    icon: "🔁",
-    homeTags: ["Health checks", "Automation", "Runbooks"],
+      "Monthly AD and M365 health checks, backup reviews and a standing automation budget.",
     cta: "Start a retainer →",
     packages: [
       {
@@ -138,7 +129,7 @@ export const serviceCategories: ServiceCategory[] = [
         price: 425,
         period: "month",
         meta: "~4 hrs/month",
-        body: "Monthly AD health check, M365 license audit, backup job review, one automation task. Async updates, no mandatory calls.",
+        body: "Monthly AD health check, M365 license audit, backup job review and one automation task, reported in writing.",
       },
       {
         id: "retainer-active",
@@ -154,7 +145,7 @@ export const serviceCategories: ServiceCategory[] = [
         price: 1600,
         period: "month",
         meta: "~16 hrs/month",
-        body: "Ongoing automation projects, full health checks, runbook writing, and a direct line when something breaks quietly.",
+        body: "Ongoing automation projects, full health checks, runbook writing, and priority response when something breaks.",
       },
     ],
   },

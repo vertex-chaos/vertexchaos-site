@@ -1,8 +1,9 @@
 ---
 title: "AI-powered ops workflow with n8n and Claude"
-summary: "Built an automation pipeline that routes incoming support requests, drafts responses using Claude, and updates the ticketing system — cutting average response time from 4 hours to under 15 minutes."
+summary: "An n8n pipeline that classifies incoming support requests, drafts replies with Claude for human review, and files the ticket. Average first response went from 4 hours to under 15 minutes."
 tags: ["n8n", "Claude API", "Python", "Automation", "AI"]
 kind: "client"
+result: "First response 4 h → under 15 min"
 ---
 
 ## The situation

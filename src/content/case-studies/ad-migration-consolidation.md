@@ -1,8 +1,9 @@
 ---
 title: "Active Directory migration and domain consolidation"
-summary: "Migrated a multi-domain AD forest to a single clean domain, decommissioning legacy DCs and fixing years of accumulated cruft."
+summary: "Collapsed a multi-domain AD forest into one clean domain, retired end-of-life domain controllers, and removed years of stale objects and conflicting GPOs."
 tags: ["Active Directory", "Windows Server", "Migration", "PowerShell"]
 kind: "client"
+result: "AD object count down 60%"
 ---
 
 ## The situation
@@ -20,9 +21,9 @@ A mid-sized organization had grown through acquisitions and ended up with multip
 
 ## Outcome
 
-- Single healthy domain controller running a supported OS
+- End-of-life domain controllers retired; remaining DCs on a supported OS
 - AD object count reduced by 60% (stale cleanup)
 - Replication clean with no errors
-- IT team can now read their own Group Policy without a forensics session
+- The in-house IT team can read and maintain their own Group Policy
 
 > Environment details generalized. User count and domain names withheld.

@@ -10,15 +10,20 @@ export const site = {
   githubSiteRepo: "vertexchaos-site",
   githubSiteRepoUrl: "https://github.com/vertex-chaos/vertexchaos-site",
 
-  headline: "Infrastructure automation,\nAI workflows, and practical ops.",
-  subhead:
-    "Active Directory, M365, PowerShell, and AI-powered automation for small and mid-sized businesses. U.S.-based, remote. Bilingual EN/ES.",
+  owner: "Jose Valdes",
+  location: "Portland, OR",
 
-  trustItems: [
-    "22+ years enterprise infrastructure",
-    "Upwork 100% Job Success Score",
-    "U.S.-based · Remote-friendly · Bilingual EN/ES",
-    "PowerShell · Python · n8n · Claude · Azure · AD",
+  // Meta description default + JSON-LD description.
+  subhead:
+    "Fixed-price Active Directory, Microsoft 365 and ops automation work for small and mid-sized companies, by a U.S.-based engineer with 22 years in enterprise Windows infrastructure.",
+
+  // Facts shown once, on the home page spec sheet. Keep them verifiable.
+  facts: [
+    { k: "Experience", v: "22 years, enterprise Windows infrastructure" },
+    { k: "Track record", v: "100% Job Success Score on Upwork" },
+    { k: "Based in", v: "Portland, OR · works remote, async" },
+    { k: "Languages", v: "English, Spanish" },
+    { k: "Hourly", v: "$117.77/hr for work outside a package" },
   ],
 
   links: {

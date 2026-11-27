@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Pages excluded from the sitemap (utility / non-content routes).
-const SITEMAP_EXCLUDE = ['/404', '/thanks', '/repos'];
+const SITEMAP_EXCLUDE = ['/404', '/thanks'];
 
 export default defineConfig({
   site: 'https://vertexchaos.com',

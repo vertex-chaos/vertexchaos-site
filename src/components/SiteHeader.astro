@@ -5,22 +5,20 @@ const current = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1"
 const isCurrent = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-sm">
+<header class="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-sm">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
-    <a href="/" class="flex items-center gap-3 no-underline group" aria-label={`${site.brand} — home`}>
-      <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-xs font-bold text-white tracking-wider group-hover:bg-blue-600 transition-colors" aria-hidden="true">
-        vc
-      </span>
-      <span class="text-sm font-semibold text-slate-900 tracking-tight">{site.brand}</span>
+    <a href="/" class="flex items-center gap-2.5 no-underline group" aria-label={`${site.brand} — home`}>
+      <span class="h-3 w-3 bg-accent transition-transform group-hover:rotate-45" aria-hidden="true"></span>
+      <span class="font-mono text-sm font-medium text-ink">{site.brand}</span>
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
       {site.nav.map((n) => (
         <a
           class:list={[
-            "rounded-lg px-3 py-2 text-sm no-underline hover:bg-slate-100 hover:text-slate-900 transition-colors",
-            isCurrent(n.href) ? "text-slate-900 font-semibold" : "text-slate-600",
+            "px-3 py-2 text-sm no-underline hover:text-ink transition-colors underline-offset-[6px] decoration-2",
+            isCurrent(n.href) ? "text-ink underline decoration-accent" : "text-muted",
           ]}
           href={n.href}
           aria-current={isCurrent(n.href) ? "page" : undefined}
@@ -33,7 +31,7 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
     <div class="flex items-center gap-3">
       <a
         href={site.cta.href}
-        class="hidden md:inline-flex rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-blue-700 transition-colors shadow-sm"
+        class="hidden md:inline-flex rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper no-underline hover:bg-ink-2 transition-colors"
         aria-current={isCurrent(site.cta.href) ? "page" : undefined}
       >
         {site.cta.label}
@@ -43,26 +41,26 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
       <button
         id="nav-toggle"
         type="button"
-        class="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-lg hover:bg-slate-100 transition-colors"
+        class="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-md hover:bg-rule/60 transition-colors"
         aria-label="Open navigation"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <span class="hamburger-bar block h-0.5 w-5 bg-slate-700 transition-all"></span>
-        <span class="hamburger-bar block h-0.5 w-5 bg-slate-700 transition-all"></span>
-        <span class="hamburger-bar block h-0.5 w-5 bg-slate-700 transition-all"></span>
+        <span class="hamburger-bar block h-0.5 w-5 bg-ink transition-all"></span>
+        <span class="hamburger-bar block h-0.5 w-5 bg-ink transition-all"></span>
+        <span class="hamburger-bar block h-0.5 w-5 bg-ink transition-all"></span>
       </button>
     </div>
   </div>
 
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-sm">
-    <nav class="mx-auto max-w-6xl flex flex-col px-6 py-4 gap-1" aria-label="Mobile">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-rule bg-paper">
+    <nav class="mx-auto max-w-6xl flex flex-col px-6 py-4" aria-label="Mobile">
       {site.nav.map((n) => (
         <a
           class:list={[
-            "mobile-nav-link rounded-lg px-3 py-3 text-sm no-underline hover:bg-slate-100 hover:text-slate-900 transition-colors",
-            isCurrent(n.href) ? "text-slate-900 font-semibold" : "text-slate-600",
+            "mobile-nav-link border-b border-rule px-1 py-3 text-base no-underline hover:text-ink transition-colors",
+            isCurrent(n.href) ? "text-ink font-medium" : "text-muted",
           ]}
           href={n.href}
           aria-current={isCurrent(n.href) ? "page" : undefined}
@@ -72,7 +70,7 @@ const isCurrent = (href: string) => current === href || current.startsWith(`${hr
       ))}
       <a
         href={site.cta.href}
-        class="mobile-nav-link mt-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white text-center no-underline hover:bg-blue-700 transition-colors"
+        class="mobile-nav-link mt-4 rounded-md bg-ink px-4 py-3 text-sm font-medium text-paper text-center no-underline hover:bg-ink-2 transition-colors"
         aria-current={isCurrent(site.cta.href) ? "page" : undefined}
       >
         {site.cta.label}

@@ -1,7 +1,7 @@
 ---
 title: "How I wire Claude into ops workflows with n8n"
 date: "2026-07-01"
-summary: "A practical pattern for connecting Claude to real infrastructure events using n8n — no code, no servers, and no prompt engineering degree required."
+summary: "A practical pattern for connecting Claude to real infrastructure events using n8n: trigger, collect context, classify with Claude, route. Includes the prompt, the API call, and where it breaks."
 tags: ["AI", "n8n", "Claude", "automation", "ops"]
 draft: false
 ---
@@ -88,7 +88,7 @@ One thing that surprises people: you can give Claude a lot of context and it use
 - The current runbook (often 500-1000 words)
 - A summary of recent similar incidents
 
-Total input: 3,000-5,000 tokens. With Claude Haiku at $0.25/M input tokens, that's a fraction of a cent per triage. The whole workflow costs less than a dollar a day for a team generating 60 alerts.
+Total input: 3,000-5,000 tokens. With Claude Haiku 4.5 at $1 per million input tokens and $5 per million output tokens, that's well under a cent per triage. The whole workflow costs less than a dollar a day for a team generating 60 alerts.
 
 ## What this is not good for
 

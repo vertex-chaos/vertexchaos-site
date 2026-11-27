@@ -9,6 +9,8 @@ const caseStudies = defineCollection({
     when: z.string().optional(),
     repo: z.string().optional(),
     kind: z.enum(["client", "lab", "open-source"]).default("client"),
+    /** Headline result shown in lists, e.g. "Secure Score 34 → 71". Only real, sourced numbers. */
+    result: z.string().optional(),
   }),
 });
 

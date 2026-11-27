@@ -2,121 +2,114 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../config/site";
 
-const personJsonLd = {
-  "@context": "https://schema.org",
+const person = {
   "@type": "Person",
-  "name": "Jose Valdes",
+  "@id": `https://${site.domain}/about#person`,
+  "name": site.owner,
   "jobTitle": "IT Infrastructure & Automation Engineer",
   "url": `https://${site.domain}/about`,
   "email": site.email,
   "knowsLanguage": ["en", "es"],
+  "homeLocation": { "@type": "Place", "name": site.location },
   "sameAs": [site.links.linkedin, site.links.github],
   "worksFor": {
     "@type": "Organization",
     "name": "Vertex Chaos",
     "url": `https://${site.domain}`,
   },
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+    "credentialCategory": "certification",
+  },
   "knowsAbout": [
     "Active Directory", "Microsoft 365", "Windows Server", "PowerShell",
     "Python", "n8n", "Claude API", "Azure", "IT Automation",
   ],
 };
+
+const profileJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": `https://${site.domain}/about`,
+  "mainEntity": person,
+};
+
+const stack = [
+  { label: "Infrastructure", items: "Active Directory, Windows Server, VMware, Nutanix, Hyper-V, Linux" },
+  { label: "Microsoft 365", items: "Exchange Online, Entra ID, Intune, Defender, SharePoint, Teams, CIPP" },
+  { label: "Automation", items: "PowerShell, Python, Terraform, Ansible, GitHub Actions" },
+  { label: "AI & workflows", items: "Claude API, n8n, LangChain, MCP" },
+  { label: "Cloud", items: "Azure, AWS, Docker, Cloudflare" },
+  { label: "Backend", items: "Django, Django Ninja, PostgreSQL, REST APIs" },
+];
 ---
+<BaseLayout title={`About | ${site.brand}`} description="Jose Valdes: 22 years in enterprise Windows infrastructure, now doing fixed-price AD, M365 and automation work through Vertex Chaos LLC. Portland, OR. English and Spanish." jsonLd={profileJsonLd}>
 
-<BaseLayout title="About | vertex_chaos" description="Jose Valdes — IT infrastructure engineer with 22+ years enterprise experience. Vertex Chaos LLC." jsonLd={personJsonLd}>
+  <div class="grid gap-14 lg:grid-cols-[2fr_1fr]">
+    <div>
+      <p class="kicker">About</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{site.owner}</h1>
+      <p class="mt-3 text-muted">Infrastructure &amp; automation engineer · {site.location}</p>
 
-  <div>
-    <p class="text-sm text-slate-500">about</p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900">Jose Valdes</h1>
-    <p class="mt-2 text-slate-500">IT Infrastructure & Automation Engineer · Portland, OR</p>
+      <div class="longform mt-10 max-w-2xl">
+        <p>
+          I've worked in enterprise infrastructure for 22 years: multi-site Active Directory forests, Exchange
+          and Microsoft 365 migrations, Windows Server estates with thousands of users, and the scripts that keep
+          all of it from needing someone to check it by hand every morning.
+        </p>
+        <p>
+          Smaller companies have the same problems at a smaller scale, usually without anyone whose job it is
+          to fix them. Stale accounts pile up, Group Policy stops making sense, the last admin's scripts break.
+          I started Vertex Chaos to take those jobs directly: a fixed scope, a fixed price, and documentation
+          good enough that you don't need to call me back for the routine stuff.
+        </p>
+        <p>
+          Lately a lot of my automation work involves Claude, wired into ticket and alert workflows through
+          n8n and Python. I use it where it saves real time, like first-pass triage and drafting, and keep a
+          person in the loop where a wrong answer would be expensive.
+        </p>
+        <p>
+          I'm bilingual in English and Spanish, and about half my client conversations happen in Spanish.
+        </p>
+      </div>
+    </div>
+
+    <aside class="lg:pt-24">
+      <dl class="border-t border-ink text-sm">
+        {site.facts.map((f) => (
+          <div class="border-b border-rule py-3">
+            <dt class="kicker">{f.k}</dt>
+            <dd class="mt-1 text-ink">{f.v}</dd>
+          </div>
+        ))}
+        <div class="border-b border-rule py-3">
+          <dt class="kicker">Certification</dt>
+          <dd class="mt-1 text-ink">AZ-900 Azure Fundamentals (2025)</dd>
+        </div>
+      </dl>
+      <div class="mt-6 flex flex-wrap gap-3 text-sm">
+        <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" class="text-accent no-underline hover:underline">LinkedIn ↗</a>
+        <a href={site.links.github} target="_blank" rel="noopener noreferrer" class="text-accent no-underline hover:underline">GitHub ↗</a>
+      </div>
+    </aside>
   </div>
 
-  <div class="mt-10 max-w-2xl space-y-5 text-slate-700 leading-7">
-    <p>
-      I have been fixing and automating enterprise infrastructure for over 22 years — Active Directory at scale,
-      M365 migrations, Windows Server environments, and the automation layer that keeps it all running without
-      someone manually checking things every day.
-    </p>
-    <p>
-      My background is in large enterprise environments — thousands of users, multi-site AD forests, hybrid cloud,
-      and the kind of complexity that only comes from years of accumulated decisions. I apply that same discipline
-      to small and mid-sized businesses that do not have a dedicated IT department but still need things done right.
-    </p>
-    <p>
-      I started Vertex Chaos to do this work directly for clients who need a sharp operator, not a managed service
-      contract with a help desk. Fixed scope, clean delivery, documented handoff. If it cannot be repeated, it is
-      not done.
-    </p>
-    <p>
-      More recently I have been building AI-augmented automation — wiring Claude and other LLMs into operational
-      workflows using n8n and Python. Not as a novelty, but as a practical way to eliminate the repetitive parts
-      of IT operations.
-    </p>
-    <p>
-      I am bilingual — English and Spanish (Mexican Spanish). About half my client conversations happen in Spanish.
-    </p>
-  </div>
-
-  <!-- Skills -->
-  <section class="mt-12">
-    <h2 class="text-xl font-semibold text-slate-900">What I work with</h2>
-    <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {[
-        { label: "Infrastructure", items: "Active Directory · Windows Server · VMware · Nutanix · Hyper-V · Linux" },
-        { label: "Microsoft 365", items: "Exchange Online · Entra ID · Intune · Defender · SharePoint · Teams · CIPP" },
-        { label: "Automation", items: "PowerShell · Python · Terraform · Ansible · GitHub Actions · CI/CD" },
-        { label: "AI & Workflows", items: "Claude API · n8n · LangChain · MCP · Prompt Engineering" },
-        { label: "Cloud", items: "Azure · AWS · Docker · Cloudflare" },
-        { label: "Backend", items: "Django · PostgreSQL · REST APIs · Django Ninja" },
-      ].map((cat) => (
-        <div class="rounded-xl border border-slate-200 bg-white p-4">
-          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{cat.label}</p>
-          <p class="mt-2 text-sm text-slate-700">{cat.items}</p>
+  <section class="mt-20" aria-labelledby="stack-heading">
+    <h2 id="stack-heading" class="text-xl font-semibold">What I work with</h2>
+    <dl class="mt-6 border-t border-ink">
+      {stack.map((c) => (
+        <div class="grid gap-1 border-b border-rule py-4 sm:grid-cols-[12rem_1fr] sm:gap-8">
+          <dt class="kicker pt-0.5">{c.label}</dt>
+          <dd class="text-sm text-ink">{c.items}</dd>
         </div>
       ))}
-    </div>
+    </dl>
   </section>
 
-  <!-- Certs -->
-  <section class="mt-12">
-    <h2 class="text-xl font-semibold text-slate-900">Certifications</h2>
-    <div class="mt-4 flex flex-wrap gap-3">
-      <span class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700">AZ-900 — Azure Fundamentals (Feb 2025)</span>
-    </div>
-  </section>
-
-  <!-- Social proof -->
-  <section class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-    <div class="grid gap-4 sm:grid-cols-3 text-center">
-      <div>
-        <p class="text-3xl font-bold text-slate-900">22+</p>
-        <p class="mt-1 text-sm text-slate-600">years in enterprise infrastructure</p>
-      </div>
-      <div>
-        <p class="text-3xl font-bold text-slate-900">100%</p>
-        <p class="mt-1 text-sm text-slate-600">Job Success Score on Upwork</p>
-      </div>
-      <div>
-        <p class="text-3xl font-bold text-slate-900">EN/ES</p>
-        <p class="mt-1 text-sm text-slate-600">bilingual — English and Spanish</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Links -->
-  <section class="mt-10 flex flex-wrap gap-4">
-    <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 no-underline hover:bg-slate-50">
-      LinkedIn ↗
-    </a>
-    <a href={site.links.github} target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-900 no-underline hover:bg-slate-50">
-      GitHub ↗
-    </a>
-    <a href={site.links.contact}
-       class="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white no-underline hover:bg-slate-800">
-      Get in touch
-    </a>
+  <section class="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-md bg-card p-6 ring-1 ring-rule">
+    <p class="font-semibold">Have a job in mind?</p>
+    <a href={site.links.contact} class="rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-paper no-underline hover:bg-ink-2">Start a project</a>
   </section>
 
 </BaseLayout>

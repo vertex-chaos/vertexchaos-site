@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
 import { site, testimonials } from "../config/site";
-import Tag from "../components/Tag.astro";
-import { serviceCategories, categoryFromPrice, offerCatalog } from "../data/services";
+import { serviceCategories, categoryFromPrice, formatPrice, offerCatalog } from "../data/services";
 
 const homeJsonLd = {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@ const homeJsonLd = {
   "areaServed": "US",
   "founder": {
     "@type": "Person",
-    "name": "Jose Valdes",
+    "name": site.owner,
     "jobTitle": "IT Infrastructure & Automation Engineer",
     "knowsLanguage": ["en", "es"],
     "sameAs": [site.links.linkedin, site.links.github],
@@ -23,180 +23,196 @@ const homeJsonLd = {
   "hasOfferCatalog": offerCatalog(),
 };
 
-const featured = [
-  {
-    title: "AD migration & DC consolidation",
-    desc: "Collapsed a multi-domain forest into one clean domain, retired end-of-life DCs, and cut AD object count by 60%.",
-    tags: ["Active Directory", "Migration", "Windows Server"],
-    href: "/work/ad-migration-consolidation",
-  },
-  {
-    title: "M365 migration & security hardening",
-    desc: "Moved a 40-person firm off on-prem Exchange with zero mail loss, then doubled Secure Score (34 → 71) in 30 days.",
-    tags: ["M365", "Security", "Entra ID"],
-    href: "/work/m365-migration-security-hardening",
-  },
+// Case studies with a sourced headline result, in a fixed order.
+const featuredOrder = ["ad-migration-consolidation", "m365-migration-security-hardening", "n8n-claude-ops-automation"];
+const caseStudies = await getCollection("case-studies");
+const featured = featuredOrder
+  .map((slug) => caseStudies.find((c) => c.slug === slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c?.data.result));
+
+const posts = (await getCollection("blog"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 3);
+
+const fmtDate = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+
+const steps = [
+  ["Scope", "You describe the problem. I reply with what I would do, what you get at the end, and a fixed price."],
+  ["Audit", "I look before I change anything. You get the findings in writing, so you can stop there if you want."],
+  ["Change", "Changes go in small, reversible steps, tested first with -WhatIf or in a staging OU, each with a rollback plan."],
+  ["Hand over", "Scripts land in your repo, and the runbook explains how to run them without me."],
 ];
 ---
 
-<BaseLayout title={`${site.brand} — IT Infrastructure & Automation`} description={site.subhead} jsonLd={homeJsonLd} fullWidth flushFooter>
+<BaseLayout title={`${site.brand} · Active Directory, M365 & ops automation`} description={site.subhead} jsonLd={homeJsonLd} fullWidth flushFooter>
 
   <!-- Hero -->
-  <section class="bg-slate-900 px-6 py-20 text-white">
-    <div class="mx-auto max-w-4xl">
-      <div class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-300 mb-8">
-        <span class="h-2 w-2 rounded-full bg-green-400" aria-hidden="true"></span>
-        Available for new projects
+  <section class="border-b border-rule">
+    <div class="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:py-24 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <div>
+        <p class="kicker">{site.owner} · Infrastructure &amp; automation</p>
+        <h1 class="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
+          Active Directory, Microsoft&nbsp;365 and ops automation, fixed and written&nbsp;down.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          I spent 22 years running Windows infrastructure for large enterprises. Now I take fixed-price
+          jobs for smaller companies: audits, cleanups and migrations, plus the PowerShell and n8n automation
+          that keeps things clean afterwards.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={site.links.contact} class="rounded-md bg-ink px-5 py-3 text-sm font-medium text-paper no-underline hover:bg-ink-2 transition-colors">
+            Describe your problem
+          </a>
+          <a href={site.links.services} class="rounded-md border border-ink/20 px-5 py-3 text-sm font-medium text-ink no-underline hover:border-ink transition-colors">
+            Packages &amp; prices
+          </a>
+        </div>
       </div>
-      <h1 class="text-5xl font-bold tracking-tight leading-tight sm:text-6xl">
-        Infrastructure that works.<br/>
-        <span class="text-blue-400">Automation that sticks.</span>
-      </h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-        {site.subhead}
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a
-          href={site.links.contact}
-          class="rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white no-underline hover:bg-blue-500 transition-colors shadow-lg"
-        >
-          Start a project →
-        </a>
-        <a
-          href={site.links.services}
-          class="rounded-lg border border-slate-600 bg-slate-800 px-6 py-3 text-sm font-semibold text-slate-200 no-underline hover:bg-slate-700 transition-colors"
-        >
-          View services & pricing
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- Trust bar -->
-  <section class="border-b border-slate-200 bg-white px-6 py-4" aria-label="Credentials">
-    <div class="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs text-slate-500">
-      {site.trustItems.map((item) => (
-        <span class="flex items-center gap-1.5">
-          <span class="text-blue-500" aria-hidden="true">✓</span>
-          {item}
-        </span>
-      ))}
+      <dl class="border-t border-ink text-sm">
+        {site.facts.map((f) => (
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-rule py-3">
+            <dt class="kicker pt-0.5">{f.k}</dt>
+            <dd class="text-ink">{f.v}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
   <div class="mx-auto max-w-6xl px-6">
 
-  <!-- Services -->
-  <section class="mt-20">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl font-bold tracking-tight text-slate-900">What I do</h2>
-      <p class="mt-3 text-slate-500 max-w-xl mx-auto">Fixed-scope packages with defined deliverables. No hourly surprises.</p>
-    </div>
-    <div class="grid gap-6 lg:grid-cols-3">
-      {serviceCategories.map((cat) => (
-        <a href={`${site.links.services}#${cat.id}`} class="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm no-underline hover:shadow-md transition-shadow">
-          <div class="text-3xl mb-4" aria-hidden="true">{cat.icon}</div>
-          <h3 class="text-base font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">{cat.title}</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{cat.summary}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {cat.homeTags.map((t) => <Tag label={t} />)}
-          </div>
-          <p class="mt-4 text-sm font-semibold text-blue-600">{categoryFromPrice(cat)}</p>
-        </a>
-      ))}
-    </div>
-    <div class="mt-8 text-center">
-      <a href={site.links.services} class="text-sm font-semibold text-blue-600 no-underline hover:underline">
-        See all packages and pricing →
-      </a>
-    </div>
-  </section>
-
-  <!-- How I work -->
-  <section class="mt-20">
-    <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <div class="flex items-start justify-between gap-6 flex-wrap">
+    <!-- Services -->
+    <section class="py-20" aria-labelledby="services-heading">
+      <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-slate-900">How it works</h2>
-          <p class="mt-2 text-sm text-slate-500">Simple, documented, repeatable.</p>
+          <p class="kicker">01 · Services</p>
+          <h2 id="services-heading" class="mt-3 text-3xl font-semibold tracking-tight">What I can take off your plate</h2>
         </div>
-        <a href={site.links.contact} class="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-blue-700 transition-colors">
-          Get started
-        </a>
+        <a href={site.links.services} class="text-sm font-medium text-accent no-underline hover:underline">All packages →</a>
       </div>
-      <div class="mt-8 grid gap-4 sm:grid-cols-5">
-        {[
-          ["01", "Define scope", "Clear deliverables, timeline, and price upfront."],
-          ["02", "Ship increments", "Working pieces at every checkpoint — no big-bang delivery."],
-          ["03", "Add guardrails", "Monitoring, alerts, and rollback plans before go-live."],
-          ["04", "Document everything", "Runbooks, architecture notes, and handoff docs included."],
-          ["05", "Hand-off", "You own it. I'm available for follow-on work."],
-        ].map(([num, title, desc]) => (
-          <div class="relative pl-4 border-l-2 border-blue-100">
-            <span class="text-xs font-bold text-blue-600">{num}</span>
-            <p class="mt-1 text-sm font-semibold text-slate-900">{title}</p>
-            <p class="mt-1 text-xs text-slate-500">{desc}</p>
+
+      <div class="mt-10 grid border-t border-ink md:grid-cols-3">
+        {serviceCategories.map((cat, i) => (
+          <div class:list={["flex flex-col border-b border-rule py-8 md:border-b-0 md:px-6", i === 0 && "md:pl-0", i > 0 && "md:border-l", i === serviceCategories.length - 1 && "md:pr-0"]}>
+            <div class="flex items-baseline justify-between gap-4">
+              <h3 class="text-lg font-semibold">{cat.title}</h3>
+            </div>
+            <p class="mt-1 font-mono text-sm text-accent">{categoryFromPrice(cat)}</p>
+            <p class="mt-4 text-sm leading-relaxed text-muted">{cat.summary}</p>
+            <ul class="mt-6 space-y-2 text-sm">
+              {cat.packages.map((p) => (
+                <li class="flex items-baseline justify-between gap-3 border-t border-rule pt-2">
+                  <a href={`${site.links.services}#${p.id}`} class="text-ink no-underline hover:text-accent">{p.title}</a>
+                  <span class="shrink-0 font-mono text-xs text-muted">{formatPrice(p)}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Featured work -->
-  <section class="mt-20">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-2xl font-bold tracking-tight text-slate-900">Featured work</h2>
-      <a href="/work" class="text-sm font-semibold text-blue-600 no-underline hover:underline">All case studies →</a>
-    </div>
-    <div class="grid gap-5 sm:grid-cols-2">
-      {featured.map((item) => (
-        <a href={item.href} class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm no-underline hover:shadow-md transition-shadow block">
-          <h3 class="text-base font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">{item.title}</h3>
-          <p class="mt-2 text-sm text-slate-600">{item.desc}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {item.tags.map((t) => <Tag label={t} />)}
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- Testimonials — hidden until at least one quote is filled in src/config/site.ts -->
-  {testimonials.some(t => t.quote) && (
-  <section class="mt-20">
-    <h2 class="text-2xl font-bold tracking-tight text-slate-900 text-center mb-10">What clients say</h2>
-    <div class="grid gap-6 sm:grid-cols-3">
-      {testimonials.filter(t => t.quote).map((t) => (
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col gap-4">
-          <div class="flex gap-0.5 text-yellow-400 text-sm">
-            {"★★★★★"}
-          </div>
-          <blockquote class="text-sm text-slate-700 leading-relaxed flex-1">"{t.quote}"</blockquote>
-          <div>
-            <p class="text-sm font-semibold text-slate-900">{t.author}</p>
-            {t.title && <p class="text-xs text-slate-500">{t.title}</p>}
-          </div>
+    <!-- Work -->
+    <section class="border-t border-rule py-20" aria-labelledby="work-heading">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="kicker">02 · Work</p>
+          <h2 id="work-heading" class="mt-3 text-3xl font-semibold tracking-tight">Recent results</h2>
         </div>
-      ))}
-    </div>
-  </section>
-  )}
+        <a href="/work" class="text-sm font-medium text-accent no-underline hover:underline">All case studies →</a>
+      </div>
 
+      <ol class="mt-10 border-t border-ink">
+        {featured.map((c) => (
+          <li class="border-b border-rule">
+            <a href={`/work/${c.slug}`} class="group grid gap-3 py-7 no-underline md:grid-cols-[1fr_2fr] md:gap-10">
+              <p class="font-mono text-xl font-medium text-accent md:text-2xl">{c.data.result}</p>
+              <div>
+                <h3 class="text-lg font-semibold text-ink group-hover:underline">{c.data.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{c.data.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 text-xs text-muted">Client names and identifying details are withheld.</p>
+    </section>
+
+    <!-- Process -->
+    <section class="border-t border-rule py-20" aria-labelledby="process-heading">
+      <p class="kicker">03 · Process</p>
+      <h2 id="process-heading" class="mt-3 text-3xl font-semibold tracking-tight">How a job runs</h2>
+      <ol class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([title, desc], i) => (
+          <li class="border-t-2 border-ink pt-4">
+            <span class="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
+            <h3 class="mt-2 font-semibold">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{desc}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Testimonials: hidden until at least one quote is filled in src/config/site.ts -->
+    {testimonials.some((t) => t.quote) && (
+      <section class="border-t border-rule py-20" aria-labelledby="quotes-heading">
+        <p class="kicker">Clients</p>
+        <h2 id="quotes-heading" class="mt-3 text-3xl font-semibold tracking-tight">What clients say</h2>
+        <div class="mt-10 grid gap-10 md:grid-cols-3">
+          {testimonials.filter((t) => t.quote).map((t) => (
+            <figure class="border-l-2 border-accent pl-5">
+              <blockquote class="text-ink leading-relaxed">“{t.quote}”</blockquote>
+              <figcaption class="mt-4 text-sm text-muted">{t.author}{t.title && `, ${t.title}`}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Writing -->
+    {posts.length > 0 && (
+      <section class="border-t border-rule py-20" aria-labelledby="writing-heading">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="kicker">04 · Writing</p>
+            <h2 id="writing-heading" class="mt-3 text-3xl font-semibold tracking-tight">Notes from the field</h2>
+          </div>
+          <a href="/blog" class="text-sm font-medium text-accent no-underline hover:underline">All posts →</a>
+        </div>
+        <ul class="mt-10 border-t border-ink">
+          {posts.map((p) => (
+            <li class="border-b border-rule">
+              <a href={`/blog/${p.slug}`} class="group grid gap-1 py-5 no-underline sm:grid-cols-[8rem_1fr] sm:gap-8">
+                <time class="font-mono text-xs text-muted sm:pt-1" datetime={p.data.date}>{fmtDate(p.data.date)}</time>
+                <span class="font-medium text-ink group-hover:underline">{p.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 
   <!-- CTA -->
-  <section class="mt-20 bg-blue-600 px-6 py-16 text-white text-center">
-    <div class="mx-auto max-w-2xl">
-      <h2 class="text-3xl font-bold tracking-tight">Ready to fix it for good?</h2>
-      <p class="mt-4 text-white/90">
-        Describe your environment and the friction. I'll respond within 4 hours with a scope and price.
-      </p>
-      <a
-        href={site.links.contact}
-        class="mt-8 inline-block rounded-lg bg-white px-8 py-3 text-sm font-semibold text-blue-700 no-underline hover:bg-blue-50 transition-colors shadow-lg"
-      >
-        Start a project
-      </a>
+  <section class="bg-ink text-paper">
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1.5fr_1fr] md:items-end">
+      <div>
+        <p class="kicker !text-faint">Next step</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Tell me what's broken.</h2>
+        <p class="mt-4 max-w-lg text-[#c9c7c0]">
+          A few sentences about your environment is enough. On U.S. business days I reply within
+          4 hours with whether it fits a package, and the price.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 md:items-end">
+        <a href={site.links.contact} class="rounded-md bg-accent-soft px-6 py-3 text-sm font-semibold text-ink no-underline hover:bg-[#fdba74] transition-colors">
+          Start a project
+        </a>
+        <a href={site.links.email} class="font-mono text-sm text-[#c9c7c0] no-underline hover:text-paper">{site.email}</a>
+      </div>
     </div>
   </section>
 

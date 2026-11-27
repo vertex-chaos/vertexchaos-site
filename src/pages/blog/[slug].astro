@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { site } from "../../config/site";
 import { getCollection } from "astro:content";
+import { readingMinutes, formatDate } from "../../lib/reading";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
@@ -13,7 +14,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 const d = post.data;
-const dateStr = new Date(d.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+const dateStr = formatDate(d.date);
+const minutes = readingMinutes(post.body);
 const canonical = `https://${site.domain}/blog/${post.slug}`;
 
 const articleJsonLd = {
@@ -33,6 +35,11 @@ const articleJsonLd = {
     "url": `https://${site.domain}`,
   },
   "url": canonical,
+  "mainEntityOfPage": canonical,
+  "image": `https://${site.domain}/og-image.png`,
+  "keywords": d.tags.join(", "),
+  "inLanguage": "en",
+  "timeRequired": `PT${minutes}M`,
 };
 ---
 
@@ -40,40 +47,31 @@ const articleJsonLd = {
   title={`${d.title} | ${site.brand}`}
   description={d.summary}
   jsonLd={articleJsonLd}
+  ogType="article"
 >
-
   <article class="mx-auto max-w-2xl">
+    <a href="/blog" class="font-mono text-xs text-muted no-underline hover:text-ink">← Blog</a>
 
-    <div class="mb-8">
-      <a href="/blog" class="text-sm text-slate-500 hover:text-slate-900 no-underline">← Blog</a>
-    </div>
-
-    <header class="mb-10">
-      <div class="flex flex-wrap gap-2 mb-4">
-        {d.tags.map((t: string) => (
-          <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600">{t}</span>
-        ))}
-      </div>
-      <h1 class="text-3xl font-bold tracking-tight text-slate-900 leading-tight">{d.title}</h1>
-      <time class="mt-3 block text-sm text-slate-400" datetime={d.date}>{dateStr}</time>
+    <header class="mt-8 border-b border-rule pb-8">
+      <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{d.title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">{d.summary}</p>
+      <p class="mt-6 font-mono text-xs text-muted">
+        <time datetime={d.date}>{dateStr}</time> · {minutes} min read · {d.tags.join(", ")}
+      </p>
     </header>
 
-    <div class="longform">
+    <div class="longform mt-10">
       <Content />
     </div>
 
-    <footer class="mt-16 border-t border-slate-200 pt-8">
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6">
-        <p class="text-sm font-semibold text-slate-900">Got a related problem?</p>
-        <p class="mt-1 text-sm text-slate-600">
-          I do fixed-price infrastructure and automation work. Describe what you're dealing with and I'll tell you if it fits a package.
-        </p>
-        <a href="/contact" class="mt-4 inline-block rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-slate-800">
-          Get in touch
-        </a>
-      </div>
+    <footer class="mt-16 rounded-md bg-card p-6 ring-1 ring-rule">
+      <p class="font-semibold">Dealing with this in your environment?</p>
+      <p class="mt-1 text-sm text-muted">
+        I do this kind of work as fixed-price jobs. Describe what you're seeing and I'll tell you whether it fits a package.
+      </p>
+      <a href="/contact" class="mt-4 inline-block rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-paper no-underline hover:bg-ink-2">
+        Get in touch
+      </a>
     </footer>
-
   </article>
-
 </BaseLayout>

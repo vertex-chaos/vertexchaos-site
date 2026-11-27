@@ -1,8 +1,9 @@
 ---
 title: "M365 tenant migration and security hardening"
-summary: "Migrated a small business from a legacy Exchange environment to M365, then hardened the tenant against the most common attack vectors."
+summary: "Moved a 40-person firm off an aging on-prem Exchange server to Microsoft 365 with no mail lost, then locked down the tenant: legacy auth blocked, MFA everywhere, SPF/DKIM/DMARC."
 tags: ["M365", "Exchange Online", "Entra ID", "Security", "Migration"]
 kind: "client"
+result: "Secure Score 34 → 71 in 30 days"
 ---
 
 ## The situation

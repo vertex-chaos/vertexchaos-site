@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import Tag from "../../components/Tag.astro";
 import { site } from "../../config/site";
 import { getCollection } from "astro:content";
 
@@ -41,41 +40,54 @@ const articleJsonLd = {
 ---
 
 <BaseLayout title={`${d.title} | ${site.brand}`} description={d.summary} jsonLd={[articleJsonLd, breadcrumbJsonLd]} ogType="article">
-  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-sm text-slate-500">
-    <a class="no-underline hover:text-slate-900" href="/work">Work</a>
-    <span class="text-slate-300" aria-hidden="true">/</span>
-    <span aria-current="page">{d.title}</span>
+  <nav aria-label="Breadcrumb" class="font-mono text-xs text-muted">
+    <a class="no-underline hover:text-ink" href="/work">Work</a>
+    <span class="mx-2" aria-hidden="true">/</span>
+    <span aria-current="page">{d.kind === "lab" ? "Lab" : "Case study"}</span>
   </nav>
 
-  <article class="mt-8 max-w-3xl">
-    <header>
-      <h1 class="text-3xl font-bold tracking-tight text-slate-900 leading-tight sm:text-4xl">{d.title}</h1>
-      <p class="mt-4 text-lg text-slate-600">{d.summary}</p>
-      {d.tags.length > 0 && (
-        <div class="mt-6 flex flex-wrap gap-2">
-          {d.tags.map((t) => <Tag label={t} />)}
+  <article class="mt-8">
+    <header class="max-w-3xl">
+      <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">{d.title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{d.summary}</p>
+      <dl class="mt-8 grid gap-x-10 gap-y-4 border-t border-ink pt-5 text-sm sm:grid-cols-3">
+        {d.result && (
+          <div>
+            <dt class="kicker">Result</dt>
+            <dd class="mt-1 font-mono text-accent">{d.result}</dd>
+          </div>
+        )}
+        <div>
+          <dt class="kicker">Type</dt>
+          <dd class="mt-1 text-ink">{d.kind === "lab" ? "Lab project" : "Client project"}{d.when && `, ${d.when}`}</dd>
         </div>
-      )}
+        {d.tags.length > 0 && (
+          <div>
+            <dt class="kicker">Stack</dt>
+            <dd class="mt-1 text-ink">{d.tags.join(", ")}</dd>
+          </div>
+        )}
+      </dl>
     </header>
 
-    <div class="longform mt-10">
+    <div class="longform mt-12 max-w-3xl">
       <Content />
     </div>
   </article>
 
-  <section class="mt-16 rounded-2xl bg-slate-900 px-6 py-12 text-center text-white">
-    <h2 class="text-2xl font-bold tracking-tight">Have a similar challenge?</h2>
-    <p class="mt-3 text-slate-300">Describe your environment and the friction. I'll respond within 4 hours with a scope and price.</p>
-    <a
-      href={site.links.contact}
-      class="mt-6 inline-block rounded-lg bg-blue-600 px-8 py-3 text-sm font-semibold text-white no-underline hover:bg-blue-500 transition-colors shadow-lg"
-    >
-      Get in touch →
-    </a>
+  <section class="mt-16 grid max-w-3xl gap-6 rounded-md bg-ink px-6 py-10 text-paper sm:px-10 md:grid-cols-[2fr_1fr] md:items-center">
+    <div>
+      <h2 class="text-2xl font-semibold tracking-tight">Dealing with something similar?</h2>
+      <p class="mt-2 text-[#c9c7c0]">Describe your environment. I'll reply with a scope and a fixed price.</p>
+    </div>
+    <div class="md:text-right">
+      <a href={site.links.contact} class="inline-block rounded-md bg-accent-soft px-6 py-3 text-sm font-semibold text-ink no-underline hover:bg-[#fdba74] transition-colors">
+        Start a project
+      </a>
+    </div>
   </section>
 
-  <div class="mt-8 flex items-center justify-between border-t border-slate-200 pt-6 text-sm">
-    <a class="no-underline hover:underline" href="/work">← Back to Work</a>
-    <a class="no-underline hover:underline" href={site.githubOrgBase} target="_blank" rel="noopener noreferrer">GitHub →</a>
+  <div class="mt-8 text-sm">
+    <a class="text-accent no-underline hover:underline" href="/work">← All case studies</a>
   </div>
 </BaseLayout>

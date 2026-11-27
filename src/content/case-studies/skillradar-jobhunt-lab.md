@@ -37,12 +37,6 @@ Running a freelance consulting business means constantly deciding: what should I
 
 ## Stack
 
-Django 6 · Django Ninja · PostgreSQL · n8n · Claude Haiku · Telegram Bot API · Upwork browser automation (Patchright/CDP)
+Django 6 · Django Ninja · PostgreSQL · n8n · Claude Haiku · Telegram Bot API
 
-## What I learned
-
-- Vue-controlled sr-only checkboxes need CDP label clicks, not JS event dispatch
-- Cloudflare rate limits at 3-4 rapid navigations — 30s inter-request throttle is the safe zone
-- GraphQL response interception is more reliable than DOM scraping for balance data
-
-[Source code](https://github.com/vertex-chaos/jobhunt) — private repo, available on request.
+Source code is in a private repo, available on request.

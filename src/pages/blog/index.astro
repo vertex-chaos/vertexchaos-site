@@ -2,57 +2,44 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { site } from "../../config/site";
 import { getCollection } from "astro:content";
+import { readingMinutes, formatDate } from "../../lib/reading";
 
-const allPosts = await getCollection("blog");
-const posts = allPosts
-  .filter(p => !p.data.draft)
-  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
+const posts = (await getCollection("blog"))
+  .filter((p) => !p.data.draft)
+  .sort((a, b) => b.data.date.localeCompare(a.data.date));
 ---
 
 <BaseLayout
   title={`Blog | ${site.brand}`}
-  description="Practical notes on infrastructure, automation, and AI workflows from 22 years of ops work."
+  description="Notes on Active Directory, PowerShell, 802.1X and wiring Claude into ops workflows, from 22 years of Windows infrastructure work."
 >
-
-  <div>
-    <p class="text-sm text-slate-500">blog</p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight text-slate-900">Blog</h1>
-    <p class="mt-4 max-w-2xl text-slate-600">
-      Practical notes on Active Directory, PowerShell, networking, and AI-powered ops. No fluff.
+  <header class="max-w-3xl">
+    <p class="kicker">Blog</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Notes from the field</h1>
+    <p class="mt-5 text-lg leading-relaxed text-muted">
+      Things I've had to learn the hard way about Active Directory, PowerShell, networking and AI in operations.
+      Also available as <a href="/rss.xml" class="text-accent">RSS</a>.
     </p>
-  </div>
+  </header>
 
-  <div class="mt-12 grid gap-6">
-    {posts.map((post) => {
-      const d = post.data;
-      const href = `/blog/${post.slug}`;
-      const dateStr = new Date(d.date).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
-      return (
-        <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div class="flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <time class="text-xs text-slate-400" datetime={d.date}>{dateStr}</time>
-              <h2 class="mt-1">
-                <a href={href} class="text-lg font-semibold text-slate-900 hover:underline no-underline">
-                  {d.title}
-                </a>
-              </h2>
-              <p class="mt-2 text-sm text-slate-600">{d.summary}</p>
-              <div class="mt-3 flex flex-wrap gap-2">
-                {d.tags.map((t: string) => (
-                  <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs text-slate-600">{t}</span>
-                ))}
-              </div>
+  {posts.length > 0 ? (
+    <ul class="mt-14 border-t border-ink">
+      {posts.map((post) => (
+        <li class="border-b border-rule">
+          <a href={`/blog/${post.slug}`} class="group grid gap-2 py-7 no-underline md:grid-cols-[10rem_1fr] md:gap-10">
+            <p class="font-mono text-xs text-muted md:pt-1.5">
+              <time datetime={post.data.date}>{formatDate(post.data.date, "short")}</time>
+              <span class="block md:mt-1">{readingMinutes(post.body)} min read</span>
+            </p>
+            <div>
+              <h2 class="text-lg font-semibold text-ink group-hover:underline">{post.data.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{post.data.summary}</p>
             </div>
-            <a href={href} class="shrink-0 text-slate-400 hover:text-slate-700 text-lg no-underline" aria-label="Read post">↗</a>
-          </div>
-        </article>
-      );
-    })}
-  </div>
-
-  {posts.length === 0 && (
-    <p class="mt-12 text-slate-500">No posts yet. Check back soon.</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="mt-12 text-muted">No posts yet.</p>
   )}
-
 </BaseLayout>
