@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+  Design tokens (dark-first). Use semantic classes (bg-bg, bg-surface, border-line,
+  text-fg, text-fg-muted, text-brand, ...) instead of raw palette colors.
+  Contrast (WCAG 2.x) on bg / surface-2: fg 16.0 / 14.1, fg-muted 9.0 / 8.0,
+  fg-subtle 5.8 / 5.1, brand 9.4 / 8.3, brand-ink on brand 7.7. All pass AA (4.5).
+*/
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "Cascadia Code", monospace;
+
+  --color-bg: #121212;
+  --color-surface: #171717;
+  --color-surface-2: #1f1f1f;
+  --color-line: #2e2e2e;
+  --color-line-strong: #3e3e3e;
+  --color-fg: #ededed;
+  --color-fg-muted: #b4b4b4;
+  --color-fg-subtle: #8f8f8f;
+  --color-brand: #3ecf8e;
+  --color-brand-strong: #24b47e;
+  --color-brand-ink: #0a2a1c;
+  --color-danger: #f87171;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Long words/URLs wrap instead of widening the page (200% zoom, narrow phones). */
+  body { overflow-wrap: break-word; }
+  /* Grid items may shrink below their longest word instead of overflowing. */
+  .grid > * { min-width: 0; }
+
+  /* Anchored sections clear the sticky header. */
+  [id] { scroll-margin-top: 5rem; }
+
+  ::selection { background: color-mix(in srgb, var(--color-brand) 35%, transparent); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Windows High Contrast / forced colors: keep focus and borders visible. */
+  @media (forced-colors: active) {
+    :focus-visible { outline: 2px solid CanvasText; }
+  }
+}
+
+/* Faint grid behind the hero, fading out at the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 55%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}

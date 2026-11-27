@@ -1,392 +1,251 @@
 {
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/astro.config.mjs": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "3adc0485b44c48cd9605cfb61a76b7cd",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/package.json": {
-    "mtime": 1782723604.0759504,
-    "ast_hash": "3da654e5bd7c80a41c56c6568ec1507c",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/scripts/verify.ps1": {
-    "mtime": 1782723604.0768204,
-    "ast_hash": "daee757281ba479bc1b45beb87cf41f9",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.astro/content.d.ts": {
-    "mtime": 1783834680.4730177,
-    "ast_hash": "77448111488b78f713043197f4285e5c",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.astro/content-modules.mjs": {
-    "mtime": 1783122615.0793424,
-    "ast_hash": "8aeea624d36ca2b4c7d0e0748b76ba28",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.astro/types.d.ts": {
-    "mtime": 1783834680.4730177,
-    "ast_hash": "f3d48b2aa569815a445d3509aa161559",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.astro/content-assets.mjs": {
-    "mtime": 1783122615.0753424,
-    "ast_hash": "8aeea624d36ca2b4c7d0e0748b76ba28",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.astro/collections/blog.schema.json": {
-    "mtime": 1783834680.4330175,
-    "ast_hash": "f006f3f8774cddc4d0f19d4b579c0025",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.astro/collections/case-studies.schema.json": {
-    "mtime": 1783834680.4330175,
-    "ast_hash": "0a7fc3047183cedf83090675a79fb45a",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.vscode/extensions.json": {
-    "mtime": 1782723604.073701,
-    "ast_hash": "75070b48d2cac35dcfcfb62fa6e7c173",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.vscode/settings.json": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "7e4f28c32404be4a8beea2b8b9209e5e",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.vscode/tasks.json": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "92a0307c3c06f08c7b565b2e4428e262",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/config.ts": {
-    "mtime": 1783233418.1768537,
-    "ast_hash": "d53c6a244dea76397be3c6c4999e71f5",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/components/Card.astro": {
-    "mtime": 1782723604.077235,
-    "ast_hash": "4ae23b3b361c97b95be95960e9b8a317",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/components/SiteHeader.astro": {
-    "mtime": 1783834675.857015,
-    "ast_hash": "d4348654be1c8105ee917ceb64354a24",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/components/Tag.astro": {
-    "mtime": 1782723604.0772572,
-    "ast_hash": "b51a43ded807a378befef5337a742bf8",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/repos.astro": {
-    "mtime": 1782723604.0779123,
-    "ast_hash": "89472b42c0920fc6667c9d14a6f2e2da",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/contact.astro": {
-    "mtime": 1783369013.6094816,
-    "ast_hash": "a5e6eaf4e530d9186d9efbdbdcc783f1",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/privacy.astro": {
-    "mtime": 1782723604.0779123,
-    "ast_hash": "81128bbd96433993e0d8631c10e0598d",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/thanks.astro": {
-    "mtime": 1783369023.6654985,
-    "ast_hash": "38af7be0be1d2b2a7230b1ab180ddad8",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/about.astro": {
-    "mtime": 1783141140.2672904,
-    "ast_hash": "0a53ad014b9a2952d25c2d7c4c520eb1",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/services.astro": {
-    "mtime": 1783122510.003351,
-    "ast_hash": "9710dd6976836d8fe0a4adce63b2c743",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/index.astro": {
-    "mtime": 1783834622.040993,
-    "ast_hash": "4279655bf467bf8f23e76af3709f99bd",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/404.astro": {
-    "mtime": 1782723604.0777733,
-    "ast_hash": "af602780d43ee4e6978e4ae0e4bd2bcc",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/blog/[slug].astro": {
-    "mtime": 1783233569.5408587,
-    "ast_hash": "5c9a7b494d86e4e0a05951b43097a1e9",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/blog/index.astro": {
-    "mtime": 1783233529.716861,
-    "ast_hash": "128d6f16e73f0871945baf0db36c364d",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/work/[slug].astro": {
-    "mtime": 1783834536.3250716,
-    "ast_hash": "c4c45597e592f361b9668159b16227b6",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/pages/work/index.astro": {
-    "mtime": 1783127888.8393667,
-    "ast_hash": "d95e3afa6dbebe1c930b15d7f36b2930",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/config/site.ts": {
-    "mtime": 1783834608.4890113,
-    "ast_hash": "e326ffad9595cfb929cb3a45a82335fc",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/layouts/BaseLayout.astro": {
-    "mtime": 1783834195.4290676,
-    "ast_hash": "9fec4fce734a17cce698bece0198714a",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/layouts/Base.astro": {
-    "mtime": 1782723604.077616,
-    "ast_hash": "66b4c1be0d2e2aeaf0bd78e13ba16cd8",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/CLAUDE.md": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "c85442b508d5b339dc342545b05c23d9",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/TODO.md": {
-    "mtime": 1783834702.2930174,
-    "ast_hash": "447b22d091763ec7a571fe4e0edc8952",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/GOALS_TODOS.md": {
-    "mtime": 1782724063.6133912,
-    "ast_hash": "b5014c234b9e0d18eb3ada715ac8bf1b",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/GOALS.md": {
-    "mtime": 1783833800.6490357,
-    "ast_hash": "4265e183b8c3da5491c981cb90ec2fc5",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/README.md": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "3f5e02b61fdb29f58df5289a5e260cf9",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/AGENTS.md": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "1aa5c837de95a0ac1bc5033b93924d9e",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/GEMINI.md": {
-    "mtime": 1782723604.073958,
-    "ast_hash": "e7cf82db4d3cc1bedd1502d5c6b8a98f",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/prompts/implementation.md": {
-    "mtime": 1782723604.0768204,
-    "ast_hash": "011b76c1e99090b5588ec6558308b4fc",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/prompts/audit.md": {
-    "mtime": 1782723604.0759504,
-    "ast_hash": "86f00d911a373145319d64a7664fd6a4",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/prompts/report.md": {
-    "mtime": 1782723604.0768204,
-    "ast_hash": "acaaa8d21312d33d0b9f9b256f3afe48",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/prompts/proposal.md": {
-    "mtime": 1782723604.0768204,
-    "ast_hash": "da5cc5b8bc8a7ef473cefe1df48c0ec9",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/public/robots.txt": {
-    "mtime": 1782723604.0768204,
-    "ast_hash": "5e0bd1c281a62a380d7a948085bfe2d1",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/business/pricing.md": {
-    "mtime": 1782723604.0755374,
-    "ast_hash": "bb993fedfa840d416dd40867ea285beb",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/business/offer.md": {
-    "mtime": 1782723604.0755374,
-    "ast_hash": "67d4b8a697c3e94c1f33f2c9e2aa249c",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/business/delivery-checklist.md": {
-    "mtime": 1782723604.075313,
-    "ast_hash": "07f3e891d7bf506a11bce32c3827f378",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/ai/PROJECT_INSTRUCTIONS.md": {
-    "mtime": 1782723604.0750074,
-    "ast_hash": "af362a7999ad948f798459d67c16958b",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/architecture/patterns-and-antipatterns.md": {
-    "mtime": 1782723604.075313,
-    "ast_hash": "94b00e6ea352f6aea327d59bc8e9cd25",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/architecture/overview.md": {
-    "mtime": 1782723604.075313,
-    "ast_hash": "68099301664d69219ff2ceef0f5bfa7f",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/architecture/failure-modes.md": {
-    "mtime": 1782723604.0750074,
-    "ast_hash": "47ac5ff3743dd4528c257931353c709d",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/site/brand-notes.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "0760c165ab54b72b654a5f1b31063162",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/site/homepage-copy.md": {
-    "mtime": 1782723604.0759504,
-    "ast_hash": "2d5a39fad0f367520ae4203762e0ef55",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/backlog.md": {
-    "mtime": 1782723604.0755374,
-    "ast_hash": "2668067a4dfbe9a68c00a986c16bc701",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/brief.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "bc085edb5fb6aaad6a036b37f7268c7b",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/decisions.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "0546a35af117852dad755c2cef42a11b",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/operator-commands.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "cd2983c9d2b593c7c4f5ae501dfb5ffa",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/plan.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "8623cc9df56ebb383f351e247868085f",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/tool-smoke-test-claude.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "9592c34a859c47b8e17d99a1e75ba844",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/docs/project/tool-smoke-test-gemini.md": {
-    "mtime": 1782723604.0757136,
-    "ast_hash": "265e18eca3ca9b82b7f1267173a5ab9c",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/blog/how-i-wire-claude-into-ops-workflows-with-n8n.md": {
-    "mtime": 1783233514.9408617,
-    "ast_hash": "7aaf351eff785786d8b244a958176f93",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/blog/what-802-1x-actually-breaks.md": {
-    "mtime": 1783233477.8288603,
-    "ast_hash": "8b8fe127f9c6a5ad88660feee031e15c",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/blog/powershell-whatif-the-safest-flag-you-never-use.md": {
-    "mtime": 1783233445.2288585,
-    "ast_hash": "f73aaf78fa32834f11b8ff188d781587",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/n8n-claude-ops-automation.md": {
-    "mtime": 1783127830.7153943,
-    "ast_hash": "de518cc450a912848700fe7de8d04f45",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/m365-migration-security-hardening.md": {
-    "mtime": 1783127820.7713933,
-    "ast_hash": "58574dd4eef16a8c5fc9a64515c614c1",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/word-document-automation.md": {
-    "mtime": 1782723604.077616,
-    "ast_hash": "8a3d5eb099e424875fc7614f67b0b455",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/skillradar-jobhunt-lab.md": {
-    "mtime": 1783127846.4873881,
-    "ast_hash": "867d9182397aa2cce9decec38bfbfc22",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/ad-migration-consolidation.md": {
-    "mtime": 1783127811.5953891,
-    "ast_hash": "d2e68dfe1a95b062a11a77fca4bf9984",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/secure-sftp-ingestion.md": {
-    "mtime": 1782723604.0775843,
-    "ast_hash": "be2d1e85bea1cdb89e02f932fb481f16",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/src/content/case-studies/windows-file-transfer-at-scale.md": {
-    "mtime": 1782723604.077616,
-    "ast_hash": "955ad1f124e8a05b4face91087476e80",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/automation-smoke.txt": {
-    "mtime": 1782723604.0715344,
-    "ast_hash": "d84a278594ec03248dd8868f3a3faf42",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/copilot-instructions.md": {
-    "mtime": 1782723604.0730796,
-    "ast_hash": "ffc1babd1811d0baef380c0733135d06",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/instructions/docs.instructions.md": {
-    "mtime": 1782723604.0730796,
-    "ast_hash": "8195fd3433aef6d22d8a88b29f901ac7",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/instructions/powershell.instructions.md": {
-    "mtime": 1782723604.0733593,
-    "ast_hash": "def9dae68a9bdea73e14dac3c104aaa1",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/instructions/python.instructions.md": {
-    "mtime": 1782723604.0733593,
-    "ast_hash": "87b20635cd78a001cfdd8231dcbbd069",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/workflows/site-build.yml": {
-    "mtime": 1782723604.073701,
-    "ast_hash": "1af5f32336f16a3b8f1a28577c41ab1d",
-    "semantic_hash": ""
-  },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/.github/workflows/automation-smoke.yml": {
-    "mtime": 1782723604.0733593,
+  ".github/dependabot.yml": {
+    "mtime": 1795781521.9133723,
+    "seen": 1795781885.2845752,
+    "ast_hash": "cc6ac024a1681f6b116c271eed51a842",
+    "semantic_hash": "cc6ac024a1681f6b116c271eed51a842"
+  },
+  ".github/workflows/automation-smoke.yml": {
+    "mtime": 1795778902.3269253,
+    "seen": 1795781885.284616,
     "ast_hash": "476e2da27bb92ab3aa0e9fc2a197f00d",
-    "semantic_hash": ""
+    "semantic_hash": "476e2da27bb92ab3aa0e9fc2a197f00d"
   },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/public/og-image.svg": {
-    "mtime": 1783833959.3450568,
-    "ast_hash": "af04892f008367528c40750ee5ef42f6",
-    "semantic_hash": ""
+  ".github/workflows/ci.yml": {
+    "mtime": 1795781521.9119077,
+    "seen": 1795781885.2846398,
+    "ast_hash": "ee9091f519dbd86e7b98b5ee4f83a4b3",
+    "semantic_hash": "ee9091f519dbd86e7b98b5ee4f83a4b3"
   },
-  "/home/saitama/repos/github/orgs/vertex-chaos/vertexchaos-site/public/favicon.svg": {
-    "mtime": 1783833954.9610572,
-    "ast_hash": "bb95467c6868dfe8b8ef1b55397b4bd8",
-    "semantic_hash": ""
+  ".vscode/extensions.json": {
+    "mtime": 1795781541.4591174,
+    "seen": 1795781885.2846558,
+    "ast_hash": "3b9ae5b58aa31df1c305911842f43360",
+    "semantic_hash": "3b9ae5b58aa31df1c305911842f43360",
+    "ast_empty": true
+  },
+  ".vscode/settings.json": {
+    "mtime": 1795778902.3269994,
+    "seen": 1795781885.2846575,
+    "ast_hash": "7e4f28c32404be4a8beea2b8b9209e5e",
+    "semantic_hash": "7e4f28c32404be4a8beea2b8b9209e5e",
+    "ast_empty": true
+  },
+  ".vscode/tasks.json": {
+    "mtime": 1795778902.3269994,
+    "seen": 1795781885.2846584,
+    "ast_hash": "92a0307c3c06f08c7b565b2e4428e262",
+    "semantic_hash": "92a0307c3c06f08c7b565b2e4428e262",
+    "ast_empty": true
+  },
+  "app/layout.tsx": {
+    "mtime": 1795780857.199147,
+    "seen": 1795781885.2846594,
+    "ast_hash": "72be919456b797ca6d05b2fc1dc1ad23",
+    "semantic_hash": "72be919456b797ca6d05b2fc1dc1ad23"
+  },
+  "app/not-found.tsx": {
+    "mtime": 1795781285.8744054,
+    "seen": 1795781885.2846746,
+    "ast_hash": "6530d08557a6d456ded6a34e499dd656",
+    "semantic_hash": "6530d08557a6d456ded6a34e499dd656"
+  },
+  "app/page.tsx": {
+    "mtime": 1795781306.3818932,
+    "seen": 1795781885.2846878,
+    "ast_hash": "52eeb2164d9687d3ac6bd9f1374346db",
+    "semantic_hash": "52eeb2164d9687d3ac6bd9f1374346db"
+  },
+  "app/privacy/page.tsx": {
+    "mtime": 1795780928.2177088,
+    "seen": 1795781885.2847,
+    "ast_hash": "43f5e393687a35f588d6a484fd1855ff",
+    "semantic_hash": "43f5e393687a35f588d6a484fd1855ff"
+  },
+  "app/robots.ts": {
+    "mtime": 1795780928.2221344,
+    "seen": 1795781885.2847147,
+    "ast_hash": "d7af3c24788b29b1db47078c9f5006cc",
+    "semantic_hash": "d7af3c24788b29b1db47078c9f5006cc"
+  },
+  "app/sitemap.ts": {
+    "mtime": 1795780928.2209475,
+    "seen": 1795781885.2847273,
+    "ast_hash": "2b978cb84ec7ccf9194305178245fba0",
+    "semantic_hash": "2b978cb84ec7ccf9194305178245fba0"
+  },
+  "components/button.tsx": {
+    "mtime": 1795780820.3680258,
+    "seen": 1795781885.2847407,
+    "ast_hash": "9d3349eda5ea767a10aad30067762773",
+    "semantic_hash": "9d3349eda5ea767a10aad30067762773"
+  },
+  "components/contact-form.tsx": {
+    "mtime": 1795781506.6248536,
+    "seen": 1795781885.2847545,
+    "ast_hash": "137bff1e95a3c0488721e934305dffd7",
+    "semantic_hash": "137bff1e95a3c0488721e934305dffd7"
+  },
+  "components/json-ld.tsx": {
+    "mtime": 1795780857.2004142,
+    "seen": 1795781885.2847676,
+    "ast_hash": "612b12a4463eb80899f59c9dbd7fa5c5",
+    "semantic_hash": "612b12a4463eb80899f59c9dbd7fa5c5"
+  },
+  "components/logo.tsx": {
+    "mtime": 1795780820.3695042,
+    "seen": 1795781885.2847807,
+    "ast_hash": "e51737072ea3a8ec4a982b277d235c9e",
+    "semantic_hash": "e51737072ea3a8ec4a982b277d235c9e"
+  },
+  "components/site-footer.tsx": {
+    "mtime": 1795780820.3725226,
+    "seen": 1795781885.2847934,
+    "ast_hash": "695c09fb58329c5369fb9950ef39a08d",
+    "semantic_hash": "695c09fb58329c5369fb9950ef39a08d"
+  },
+  "components/site-header.tsx": {
+    "mtime": 1795781285.8745513,
+    "seen": 1795781885.2848053,
+    "ast_hash": "b1d9dd4b1febfb6c9976d5e0c6f8d7f2",
+    "semantic_hash": "b1d9dd4b1febfb6c9976d5e0c6f8d7f2"
+  },
+  "eslint.config.mjs": {
+    "mtime": 1795781506.6242888,
+    "seen": 1795781885.284818,
+    "ast_hash": "6d25d4daa33721c24f1d46c04df504cd",
+    "semantic_hash": "6d25d4daa33721c24f1d46c04df504cd"
+  },
+  "lib/cn.ts": {
+    "mtime": 1795780783.4649737,
+    "seen": 1795781885.2848296,
+    "ast_hash": "d9837f38cc05303254571985e3164050",
+    "semantic_hash": "d9837f38cc05303254571985e3164050"
+  },
+  "lib/form.ts": {
+    "mtime": 1795780846.1610258,
+    "seen": 1795781885.2848432,
+    "ast_hash": "c0225dd5f84f4f9e0921d11d7784a058",
+    "semantic_hash": "c0225dd5f84f4f9e0921d11d7784a058"
+  },
+  "lib/services.ts": {
+    "mtime": 1795780767.3841712,
+    "seen": 1795781885.284856,
+    "ast_hash": "1f5ffb1f053168ebe6d763b33799d1e1",
+    "semantic_hash": "1f5ffb1f053168ebe6d763b33799d1e1"
+  },
+  "lib/site.ts": {
+    "mtime": 1795780783.463442,
+    "seen": 1795781885.2848687,
+    "ast_hash": "b77abc979fa5efb62d62729cd5d0308b",
+    "semantic_hash": "b77abc979fa5efb62d62729cd5d0308b"
+  },
+  "next.config.ts": {
+    "mtime": 1795780960.4421158,
+    "seen": 1795781885.284881,
+    "ast_hash": "98a990026c87682680cb99f3fd93d69a",
+    "semantic_hash": "98a990026c87682680cb99f3fd93d69a"
+  },
+  "package.json": {
+    "mtime": 1795780696.097132,
+    "seen": 1795781885.2848926,
+    "ast_hash": "b5bb87f3a288aea3ecd7943316893327",
+    "semantic_hash": "b5bb87f3a288aea3ecd7943316893327"
+  },
+  "playwright.config.ts": {
+    "mtime": 1795781100.0691464,
+    "seen": 1795781885.2849045,
+    "ast_hash": "0f8b96ac8a2594866e6066a4c720c34c",
+    "semantic_hash": "0f8b96ac8a2594866e6066a4c720c34c"
+  },
+  "postcss.config.mjs": {
+    "mtime": 1795781506.6246204,
+    "seen": 1795781885.2849164,
+    "ast_hash": "c53832658be065607209c380f64fbcaf",
+    "semantic_hash": "c53832658be065607209c380f64fbcaf"
+  },
+  "scripts/csp.mjs": {
+    "mtime": 1795780960.4386451,
+    "seen": 1795781885.2849278,
+    "ast_hash": "caa34c0339ed827ef77c890a795f92a9",
+    "semantic_hash": "caa34c0339ed827ef77c890a795f92a9"
+  },
+  "scripts/og.mjs": {
+    "mtime": 1795781044.5189464,
+    "seen": 1795781885.2849407,
+    "ast_hash": "5af462e45306214acde1fb567f8ddf8a",
+    "semantic_hash": "5af462e45306214acde1fb567f8ddf8a"
+  },
+  "scripts/postbuild.mjs": {
+    "mtime": 1795780960.440326,
+    "seen": 1795781885.284953,
+    "ast_hash": "015375cc7b8ccdc3fd78df669f6f9eaa",
+    "semantic_hash": "015375cc7b8ccdc3fd78df669f6f9eaa"
+  },
+  "scripts/verify.ps1": {
+    "mtime": 1795778902.3320591,
+    "seen": 1795781885.2849653,
+    "ast_hash": "daee757281ba479bc1b45beb87cf41f9",
+    "semantic_hash": "daee757281ba479bc1b45beb87cf41f9"
+  },
+  "tests/e2e/contact.spec.ts": {
+    "mtime": 1795781285.875042,
+    "seen": 1795781885.2849782,
+    "ast_hash": "0b2407e50758cc9843ee8499db3a7cab",
+    "semantic_hash": "0b2407e50758cc9843ee8499db3a7cab"
+  },
+  "tests/e2e/helpers.ts": {
+    "mtime": 1795781100.0746622,
+    "seen": 1795781885.2849944,
+    "ast_hash": "a5fa1d2022c39dfcef03742de8d91e82",
+    "semantic_hash": "a5fa1d2022c39dfcef03742de8d91e82"
+  },
+  "tests/e2e/home.spec.ts": {
+    "mtime": 1795781285.8735857,
+    "seen": 1795781885.285014,
+    "ast_hash": "ea56b6e8aa54fecf53e505ae862e6179",
+    "semantic_hash": "ea56b6e8aa54fecf53e505ae862e6179"
+  },
+  "tests/e2e/navigation.spec.ts": {
+    "mtime": 1795781285.876384,
+    "seen": 1795781885.285028,
+    "ast_hash": "b05f6e6a41c3c5a63cacf4eb02221b72",
+    "semantic_hash": "b05f6e6a41c3c5a63cacf4eb02221b72"
+  },
+  "tests/e2e/platform.spec.ts": {
+    "mtime": 1795781558.7974958,
+    "seen": 1795781885.2850418,
+    "ast_hash": "4f511a5e864f0c89dc22eef29cf75cd0",
+    "semantic_hash": "4f511a5e864f0c89dc22eef29cf75cd0"
+  },
+  "tests/unit/csp.test.ts": {
+    "mtime": 1795781285.8730114,
+    "seen": 1795781885.2850556,
+    "ast_hash": "c88bcafcc605c35ccdbaca7078ecc51d",
+    "semantic_hash": "c88bcafcc605c35ccdbaca7078ecc51d"
+  },
+  "tests/unit/form.test.ts": {
+    "mtime": 1795781071.8447015,
+    "seen": 1795781885.2850704,
+    "ast_hash": "cf5e4b2f30933bc84b306ba90869a139",
+    "semantic_hash": "cf5e4b2f30933bc84b306ba90869a139"
+  },
+  "tests/unit/services.test.ts": {
+    "mtime": 1795781071.8430164,
+    "seen": 1795781885.2850842,
+    "ast_hash": "0d9d5bfbddb8d70012a8715efd578216",
+    "semantic_hash": "0d9d5bfbddb8d70012a8715efd578216"
+  },
+  "tsconfig.json": {
+    "mtime": 1795780706.0371323,
+    "seen": 1795781885.2850978,
+    "ast_hash": "125619ca34442a1742db0868723403a3",
+    "semantic_hash": "125619ca34442a1742db0868723403a3"
+  },
+  "vitest.config.ts": {
+    "mtime": 1795781071.8413608,
+    "seen": 1795781885.285109,
+    "ast_hash": "0890a28b41d9f17678b5eca849c3ee8f",
+    "semantic_hash": "0890a28b41d9f17678b5eca849c3ee8f"
   }
 }

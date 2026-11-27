@@ -18,43 +18,34 @@ Read and follow:
 ## Commands
 
 ```bash
-npm install        # install dependencies
-npm run dev        # start dev server (http://localhost:4321)
-npm run build      # production build to dist/
-npm run preview    # serve the build locally
-```
-
-There are no test or lint scripts. The verify script runs structural checks:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1
+npm ci               # install (Node 22, see .nvmrc)
+npm run dev          # dev server (http://localhost:3000)
+npm run build        # static export to dist/ + per-page CSP (scripts/postbuild.mjs)
+npm run preview      # wrangler pages dev dist (production-like: _headers, _redirects, 404)
+npm run lint         # ESLint
+npm run typecheck    # tsc --noEmit (run after build; next-env.d.ts is generated)
+npm test             # Vitest unit tests
+npm run test:e2e     # Playwright E2E against wrangler; needs dist/. Set PW_CHROMIUM if a browser is preinstalled.
 ```
 
 ## Architecture
 
-**Stack:** Astro 5 (static site) + Tailwind CSS v4 (via `@tailwindcss/vite` plugin, no config file). No framework components — all `.astro` files.
+**Stack:** Next.js App Router with `output: "export"` (fully static, `distDir: "dist"`), React 19, Tailwind CSS v4 (`@tailwindcss/postcss`), Radix primitives, Geist fonts, lucide icons. FOSS dependencies only.
 
-**Site config** is the single source of truth for brand values, nav links, and social URLs: `src/config/site.ts`. Pages import `site` from there rather than hardcoding values.
+**Single sources of truth:** `lib/site.ts` (brand, nav, links, email, Formspree id) and `lib/services.ts` (all packages and prices; drives services grid, pricing, contact form, JSON-LD).
 
-**Content collections** (`src/content/`) use Astro's built-in content layer. Currently one collection:
-- `case-studies/` — markdown files with frontmatter schema defined in `src/content/config.ts` (fields: `title`, `summary`, `tags[]`, `when?`, `repo?`, `kind: client|lab|open-source`)
+**Design tokens:** `app/globals.css` `@theme` (dark-first; `bg-bg`, `bg-surface`, `border-line`, `text-fg`, `text-fg-muted`, `text-brand`, ...). Use tokens, not raw palette colors.
 
-**Layout chain:** Every page uses `BaseLayout.astro` → imports `global.css` + `SiteHeader.astro`. The `noHeader` prop suppresses the nav. Main content is constrained to `max-w-6xl` with `px-6 py-10`.
+**CSP:** `scripts/postbuild.mjs` hashes each page's inline scripts into a `<meta>` CSP. Never add `'unsafe-inline'`/`'unsafe-eval'`, inline event handlers or `javascript:` URLs (the build fails). Header-only directives live in `public/_headers`.
 
-**Routing:** All static routes live in `src/pages/`. The `/work/[slug]` dynamic route is generated from the `case-studies` collection via `getStaticPaths`.
+**Routing:** `trailingSlash: false`; Cloudflare Pages serves `privacy.html` at `/privacy` and 308-redirects `/privacy/`. Internal links must not have trailing slashes. Legacy URLs are in `public/_redirects`.
 
-**Tailwind:** CSS is imported as `@import "tailwindcss"` in `global.css`. There is no `tailwind.config.*` — v4 uses the Vite plugin directly. Use `@layer base` / `@apply` in `global.css` for base overrides.
-
-**`trailingSlash: 'never'`** is set in `astro.config.mjs`. Links to internal pages must not include trailing slashes.
-
-## Adding Content
-
-To add a case study, create `src/content/case-studies/<slug>.md` with valid frontmatter matching the schema in `src/content/config.ts`. The `/work` index and `/work/[slug]` pages pick it up automatically.
+**Testing:** any user-visible change needs an E2E test in `tests/e2e/`. Run the full suite before pushing.
 
 ## Docs / Business Files
 
-`docs/` contains architecture notes, business packaging, and project planning files. These are human- and agent-readable assets, not served by the site. When the user approves copy changes, apply them to `src/config/site.ts` and `src/pages/index.astro`.
+`docs/` contains architecture notes, business packaging, and project planning files. These are human- and agent-readable assets, not served by the site. When the user approves copy changes, apply them to `lib/site.ts`, `lib/services.ts` and `app/page.tsx`.
 
 ## Deployment
 
-The site deploys as a static build to `vertexchaos.com`. No server-side runtime. Keep all pages statically renderable (no `server` or `hybrid` output mode).
+Static build to Cloudflare Pages (`vertexchaos.com`). Build command `npm run build`, output `dist`, `NODE_VERSION=22`. No server runtime: never add API routes, middleware, `next/image` optimization, ISR or anything that needs a server.

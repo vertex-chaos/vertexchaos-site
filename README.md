@@ -1,188 +1,80 @@
 # vertexchaos-site
 
-Astro-based marketing site for Vertex Chaos, plus the working project skeleton for agent instructions, architecture notes, business packaging, and Day-1 execution planning.
+Source for [vertexchaos.com](https://vertexchaos.com): Next.js (static export) + Tailwind CSS v4, hosted on Cloudflare Pages. Dark-first design, no server runtime, FOSS dependencies only.
 
-## Purpose
+The repo also holds the business and agent docs under `docs/`, `prompts/` and the agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`).
 
-This repo now serves two jobs:
-- the public-facing `vertexchaos.com` website
-- the internal operating template for productized consulting offers, AI agent setup, and architecture-first delivery
+## Quick start
 
-The repo already contains the website implementation, including Astro app structure under `src/`, homepage code in `src/pages/index.astro`, and brand config in `src/config/site.ts`. The scaffold adds reusable docs, cross-agent instruction files, project prompts, and an operating plan so the site repo can double as the active working system.
+```bash
+nvm use            # Node 22 (see .nvmrc)
+npm ci
+npm run dev        # http://localhost:3000
+```
 
-## What this repo now contains
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload |
+| `npm run build` | Static export to `dist/`, then `scripts/postbuild.mjs` adds the per-page CSP |
+| `npm run preview` | Serves `dist/` with `wrangler pages dev` (same `_headers`, `_redirects`, 404 handling as production) on :8788 |
+| `npm run lint` / `npm run typecheck` | ESLint (Next.js rules) / `tsc --noEmit` |
+| `npm test` | Unit tests (Vitest): pricing data, form helpers, CSP generator |
+| `npm run test:e2e` | Playwright against `wrangler pages dev`, desktop + mobile |
+| `npm run check` | Everything above, in CI order |
+
+E2E tests need a built `dist/`. In a sandbox with a preinstalled Chromium, set `PW_CHROMIUM=/path/to/chromium`; otherwise run `npx playwright install chromium` once.
+
+## Layout
 
 ```text
-.
-├── .github/
-│   ├── copilot-instructions.md
-│   └── instructions/
-│       ├── docs.instructions.md
-│       ├── powershell.instructions.md
-│       └── python.instructions.md
-├── .vscode/
-│   ├── extensions.json
-│   ├── settings.json
-│   └── tasks.json
-├── AGENTS.md
-├── CLAUDE.md
-├── GEMINI.md
-├── README.md
-├── docs/
-│   ├── ai/
-│   │   └── PROJECT_INSTRUCTIONS.md
-│   ├── architecture/
-│   │   ├── failure-modes.md
-│   │   ├── overview.md
-│   │   └── patterns-and-antipatterns.md
-│   ├── business/
-│   │   ├── delivery-checklist.md
-│   │   ├── offer.md
-│   │   └── pricing.md
-│   ├── project/
-│   │   ├── backlog.md
-│   │   ├── brief.md
-│   │   ├── decisions.md
-│   │   ├── operator-commands.md
-│   │   └── plan.md
-│   └── site/
-│       ├── brand-notes.md
-│       └── homepage-copy.md
-├── prompts/
-│   ├── audit.md
-│   ├── implementation.md
-│   ├── proposal.md
-│   └── report.md
-├── scripts/
-│   └── verify.ps1
-├── src/
-│   ├── config/site.ts
-│   └── pages/index.astro
-└── public/
+app/                 routes (App Router): page.tsx = home, privacy/, not-found.tsx, sitemap.ts, robots.ts
+  globals.css        design tokens (@theme) and base styles
+components/          header (Radix Dialog mobile menu), footer, contact form, button, logo
+lib/
+  site.ts            brand, links, nav, contact email, Formspree id
+  services.ts        every package and price (single source of truth)
+  form.ts            contact form helpers
+public/
+  _headers           security + cache headers for Cloudflare Pages
+  _redirects         legacy URL redirects
+  og.png             social preview (regenerate: node scripts/og.mjs)
+scripts/
+  csp.mjs            per-page CSP generation (hashes inline scripts)
+  postbuild.mjs      applies CSP to dist/**/*.html, fails on CSP-incompatible markup
+tests/unit/          Vitest
+tests/e2e/           Playwright
 ```
 
-## Documentation flow
+## Common edits
 
-```mermaid
-flowchart TD
-    A[README.md] --> B[docs/project/brief.md]
-    A --> C[docs/project/plan.md]
-    A --> D[docs/ai/PROJECT_INSTRUCTIONS.md]
-    D --> E[CLAUDE.md]
-    D --> F[AGENTS.md]
-    D --> G[GEMINI.md]
-    D --> H[.github/copilot-instructions.md]
-    C --> I[docs/architecture/overview.md]
-    C --> J[docs/architecture/patterns-and-antipatterns.md]
-    C --> K[docs/architecture/failure-modes.md]
-    B --> L[docs/business/offer.md]
-    B --> M[docs/business/pricing.md]
-    B --> N[docs/site/homepage-copy.md]
-```
+- **Change a price or package:** edit `lib/services.ts`. The services grid, pricing section, contact form dropdown and JSON-LD all read from it. Never rename an existing package `id` (it is used in `?service=` links).
+- **Change contact details or nav:** `lib/site.ts`.
+- **Add a page:** create `app/<route>/page.tsx` with a `metadata` export (title, description, `alternates.canonical`), add the route to `app/sitemap.ts`, remove any matching line in `public/_redirects`, add an E2E test.
+- **Colors and fonts:** tokens in `app/globals.css`. The contrast ratios are listed there; re-check them if you change a color.
 
-## Delivery flow
+## Security model
 
-```mermaid
-flowchart LR
-    A[Lead or opportunity] --> B[Offer definition]
-    B --> C[Brief]
-    C --> D[Plan]
-    D --> E[Architecture review]
-    E --> F[Proposal or audit]
-    F --> G[Implementation]
-    G --> H[Report pack]
-    H --> I[Reusable asset]
-```
+- Static files only. No cookies, no server, no secrets in the repo.
+- CSP: Next.js inlines a few bootstrap scripts per page. Instead of `'unsafe-inline'`, the build hashes each inline script and writes a per-page `<meta>` CSP (`script-src 'self' 'sha256-…'`). `frame-ancestors` and other header-only directives are in `public/_headers`. E2E tests fail on any CSP violation and verify that an injected script is blocked.
+- Contact form posts to Formspree (`form-action` and `connect-src` allow only `formspree.io`), with a honeypot field. It also works without JavaScript.
 
-## Architecture guardrails
+## Deploy (Cloudflare Pages)
 
-Every project doc in this repo should answer:
-- what holds truth?
-- what moves work?
-- what retries?
-- what fails first?
-- what shortcut was tempting?
-- why was it rejected or temporarily tolerated?
-- when does the design stop being good enough?
+Git-connected project settings:
 
-The most important explicit antipattern to track is `database-as-a-queue`.
+| Setting | Value |
+|---|---|
+| Framework preset | None |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variable | `NODE_VERSION=22` |
 
-## Agent file strategy
+Every branch push gets a preview URL; `main` deploys to production. CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, typecheck and E2E on every PR.
 
-One canonical instructions file lives at:
-- `docs/ai/PROJECT_INSTRUCTIONS.md`
+Cloudflare Web Analytics is enabled on the zone (auto-injected, cookieless); the CSP allows `static.cloudflareinsights.com` for it.
 
-Thin wrappers point tools at it:
-- `CLAUDE.md`
-- `AGENTS.md`
-- `GEMINI.md`
-- `.github/copilot-instructions.md`
+## Docs and agents
 
-## Day-1 outcome definition
-
-A tool is only considered set up when it can:
-1. read repo context
-2. summarize structure accurately
-3. create or edit one controlled file
-
-## 90-minute operating mode
-
-### Block 1: foundation
-- review agent files and project docs
-- verify Claude, Codex, and Gemini can read the repo
-- perform one controlled doc edit with each tool
-
-### Block 2: productization
-- refine `docs/business/offer.md`
-- refine `docs/business/pricing.md`
-- refine `prompts/audit.md` and `prompts/proposal.md`
-
-### Block 3: site credibility
-- refine `docs/site/homepage-copy.md`
-- then apply approved copy to `src/config/site.ts` and `src/pages/index.astro`
-
-## Local dev
-
-```powershell
-npm install
-npm run dev
-```
-
-## Build
-
-```powershell
-npm run build
-npm run preview
-```
-
-## Verification
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\verify.ps1
-```
-
-## Recommended smoke tests
-
-### Claude
-- open repo
-- summarize structure
-- update `docs/project/plan.md` with one bullet
-
-### Codex / ChatGPT coding agent
-- open repo
-- explain architecture files
-- update `docs/project/backlog.md` with one task
-
-### Gemini
-- open repo
-- summarize `docs/business/offer.md` and `docs/site/homepage-copy.md`
-- add one improvement note to `docs/site/brand-notes.md`
-
-## Operator commands
-
-See:
-- `docs/project/operator-commands.md`
-
-## Important note
-
-This scaffold is intentionally documentation-first. It prepares the repo for controlled execution, but it does not overwrite the public site implementation files yet. That happens after the copy and offer direction are approved.
+- `docs/ai/PROJECT_INSTRUCTIONS.md`: canonical agent instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md` point to it)
+- `docs/project/decisions.md`: architecture decisions, including why Next.js and how the CSP works
+- `docs/business/`: offer, pricing, delivery checklist

@@ -3,7 +3,7 @@
 ## Current System
 
 This repository currently contains:
-- an Astro static site for vertexchaos.com
+- a Next.js (static export) site for vertexchaos.com, hosted on Cloudflare Pages
 - source implementation under `src/`
 - deployment target of Cloudflare Pages
 - repo-level configuration in `.github/`
@@ -26,5 +26,5 @@ The repo now also serves as:
 
 After content approval:
 - update `src/config/site.ts`
-- update `src/pages/index.astro`
+- update `app/page.tsx` (home) and `lib/services.ts` (packages and prices)
 - optionally add or tighten `/services`, `/about`, and `/contact`
