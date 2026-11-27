@@ -18,13 +18,13 @@ body{width:1200px;height:630px;background:#121212;color:#ededed;font-family:G;po
 .glow{position:absolute;left:50%;top:-260px;width:900px;height:520px;transform:translateX(-50%);border-radius:50%;background:#3ecf8e22;filter:blur(80px)}
 .wrap{position:relative;padding:84px 88px}
 .logo{display:flex;align-items:center;gap:14px;font-family:M;font-size:28px}
-h1{margin-top:88px;font-size:92px;font-weight:500;letter-spacing:-0.035em;line-height:1.02}
+h1{margin-top:84px;font-size:72px;font-weight:500;letter-spacing:-0.035em;line-height:1.02}
 h1 span{color:#3ecf8e}
 p{margin-top:36px;font-family:M;font-size:24px;color:#8f8f8f}
 </style></head><body><div class="grid"></div><div class="glow"></div><div class="wrap">
 <div class="logo"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M2 3h5l3 7 3-7h5l-8 14z" fill="#3ecf8e"/></svg>vertex_chaos</div>
-<h1>Fix it once.<br><span>Automate it for good.</span></h1>
-<p>Active Directory · Microsoft 365 · ops automation</p>
+<h1>Senior infrastructure engineering,<br><span>without the full-time hire.</span></h1>
+<p>Active Directory · Microsoft 365 · Automation · CI/CD</p>
 </div></body></html>`;
 
 const browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});

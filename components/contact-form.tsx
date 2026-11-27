@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { serviceCategories, formatPrice } from "@/lib/services";
 import { LIMITS, formspreeError, serviceFromSearch } from "@/lib/form";
 import { site, mailto } from "@/lib/site";
-import { cn } from "@/lib/cn";
 import { buttonStyles } from "./button";
 
 const field =
@@ -127,7 +126,7 @@ export function ContactForm() {
         <textarea
           id="message" name="message" required rows={5} maxLength={LIMITS.message}
           placeholder="What are you running, and what is going wrong? Rough user and server counts help."
-          className={cn(field, "resize-y")}
+          className={`${field} resize-y`}
         />
       </div>
 

@@ -8,7 +8,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: Active Directory, M365 & ops automation`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | Infrastructure & Automation Consulting`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.owner, url: site.url }],
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: Fix it once. Automate it for good.` }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name}: Senior infrastructure engineering, without the full-time hire.` }],
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false, email: false, address: false },

@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarClock, FileText, Server, Workflow } from "lucide-react";
+import { ArrowRight, BadgeCheck, Bot, CalendarClock, GitBranch, Plus, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/button";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
@@ -6,76 +6,172 @@ import { cn } from "@/lib/cn";
 import { mailto, site } from "@/lib/site";
 import { categoryFromPrice, contactHref, formatPrice, offerCatalog, serviceCategories } from "@/lib/services";
 
+/*
+  Content rules for this page:
+  - Every claim must be verifiable (Upwork profile, contracts, portfolio, CV).
+  - Client names are never published; describe the client's type instead.
+*/
+
 const lowestPrice = Math.min(...serviceCategories.flatMap((c) => c.packages.map((p) => p.price)));
+const category = (id: string) => serviceCategories.find((c) => c.id === id)!;
 
-const stack = ["Active Directory", "Entra ID", "Microsoft 365", "Windows Server", "PowerShell", "Python", "n8n", "Claude API"];
+const credentials = [
+  "22+ years in enterprise IT",
+  "Formerly Daimler Truck North America",
+  "Native English and Spanish",
+  "Microsoft AZ-900 certified",
+];
 
-const categoryIcon = { infrastructure: Server, "ai-automation": Workflow, retainers: CalendarClock } as const;
-
-// Sourced from the published case studies. Keep numbers real.
-const results = [
+const capabilities = [
   {
-    value: "−60%",
-    label: "AD object count",
-    body: "Collapsed a multi-domain forest into one clean domain and retired end-of-life domain controllers.",
+    icon: ShieldCheck,
+    title: "Identity & Windows infrastructure",
+    body: "Active Directory health, migration and remediation; Group Policy; Windows Server; Microsoft 365 and Entra ID security baselines.",
+    points: ["AD assessments and cleanup", "Active Directory migrations", "Group Policy audit and automation", "Microsoft 365 security baseline"],
+    price: categoryFromPrice(category("infrastructure")),
+    span: true,
   },
   {
-    value: "34 → 71",
-    label: "Microsoft Secure Score, 30 days",
-    body: "Moved a 40-person firm off on-prem Exchange with no mail lost, then locked the tenant down.",
+    icon: GitBranch,
+    title: "Automation & DevOps",
+    body: "PowerShell and Python automation, CI/CD pipelines, and infrastructure as code for Azure, AWS and on-premises estates.",
+    points: ["GitHub Actions, Jenkins, Azure DevOps", "Terraform and Ansible", "VMware PowerCLI"],
+    price: `${site.rate}, scoped up front`,
   },
   {
-    value: "4 h → 15 min",
-    label: "Average first response",
-    body: "n8n and Claude classify support requests and draft replies for a person to approve.",
+    icon: Bot,
+    title: "AI-assisted operations",
+    body: "n8n and Claude workflows that triage, summarize and route operational work, plus AI-assisted audits of legacy applications.",
+    points: ["Ticket and alert triage", "Legacy code assessment", "Claude Code enablement"],
+    price: categoryFromPrice(category("ai-automation")),
   },
+  {
+    icon: CalendarClock,
+    title: "Managed support",
+    body: "A fixed number of hours each month for environments that need steady attention: health checks, license and backup reviews, and ongoing automation.",
+    points: ["Monthly written report", "Standing automation budget", "Priority incident response"],
+    price: categoryFromPrice(category("retainers")),
+    span: true,
+  },
+];
+
+// Real engagements (Upwork contracts and portfolio). Anonymized.
+const work = [
+  {
+    tag: "Ongoing since 2024",
+    title: "Active Directory maintenance for a U.S. independent pharmacy",
+    body: "Ongoing Active Directory administration and maintenance for a small healthcare business, under a long-running retainer.",
+    stack: ["Active Directory", "Windows Server"],
+  },
+  {
+    tag: "Portfolio",
+    title: "Legacy PHP 5.6 application: security audit and rewrite",
+    body: "A purpose-built scanner found 52 issues, 22 of them critical. Analysis ran on a copy in a sealed, read-only sandbox; the rewrite on PHP 8.3 and MySQL 8 closes all 13 reproduced exploits and passes 23 of 23 checks.",
+    stack: ["PHP 8.3", "MySQL 8", "Docker", "Security"],
+  },
+  {
+    tag: "Software company",
+    title: "Automated SFTP retrieval",
+    body: "PowerShell script that retrieves a defined list of files from an SFTP server, replacing a manual download step.",
+    stack: ["PowerShell", "SFTP"],
+  },
+  {
+    tag: "Windows Server",
+    title: "High-volume file transfer",
+    body: "PowerShell tooling to move a large set of files on Windows Server, driven from an explicit file list.",
+    stack: ["PowerShell", "Windows Server"],
+  },
+  {
+    tag: "Document automation",
+    title: "Word document automation in PowerShell",
+    body: "Diagnosed and fixed a PowerShell script that modifies Word documents in bulk.",
+    stack: ["PowerShell", "Office automation"],
+  },
+];
+
+const career = [
+  { org: "Daimler Truck North America", roles: ["IT Infrastructure & Systems Architect IV (DevOps)", "IT Systems Engineer, Team Lead"] },
+  { org: "Daimler Vehículos Comerciales México", roles: ["Server Administrator"] },
+  { org: "Microsoft (vendor)", roles: ["Support Analyst"] },
+  { org: "INTERCALL de México", roles: ["Software Engineer"] },
+  { org: "Grupo Bocar", roles: ["Systems Analyst"] },
 ];
 
 const steps = [
-  { title: "Scope", body: "You describe the problem. I reply with what I'd do, what you get at the end, and a fixed price." },
-  { title: "Audit", body: "I look before I touch anything. The findings come to you in writing, so you can stop there." },
-  { title: "Change", body: "Small, reversible steps, tested with -WhatIf or in a staging OU first, each with a rollback plan." },
-  { title: "Hand over", body: "Scripts go in your repo and the runbook explains how to run them without me." },
+  { title: "Scope", body: "You describe the environment and the problem. You receive a written scope with deliverables, timeline and a fixed price." },
+  { title: "Assess", body: "Read-only discovery first. Findings are documented before any change is proposed, so you can stop after the assessment." },
+  { title: "Implement", body: "Changes are staged, tested first (-WhatIf, pilot OUs, non-production) and each one has a rollback plan." },
+  { title: "Hand over", body: "Scripts go into your repository, with a runbook your team can operate without me." },
 ];
 
-const facts = [
-  ["Experience", "22 years in enterprise Windows infrastructure"],
-  ["Track record", "100% Job Success Score on Upwork"],
-  ["Based in", `${site.location}; works remote and async`],
-  ["Languages", "English and Spanish"],
-  ["Outside a package", `${site.rate}, quoted up front`],
+const faqs = [
+  {
+    q: "How are engagements priced?",
+    a: `Packages have fixed prices, listed on this page. Work that doesn't fit a package is billed at ${site.rate}, with an estimate agreed in writing before work starts.`,
+  },
+  {
+    q: "Do you need administrator access to our environment?",
+    a: "Assessments start with read-only access wherever possible. Elevated access is requested only for approved changes, within an agreed change window, and can be revoked when the work is done.",
+  },
+  {
+    q: "Can we hire you through Upwork?",
+    a: "Yes. You can contract directly with Vertex Chaos LLC or through Upwork, whichever fits your procurement process.",
+  },
+  {
+    q: "Do you work in Spanish?",
+    a: "Yes. I'm a native speaker of both English and Spanish, and documentation can be delivered in either language.",
+  },
+  {
+    q: "What happens after the engagement ends?",
+    a: "You keep everything: reports, scripts and runbooks. Follow-on work is optional, either as a new package or a monthly support plan.",
+  },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  description: site.description,
-  areaServed: "US",
-  priceRange: `$${lowestPrice}+`,
-  founder: {
-    "@type": "Person",
-    name: site.owner,
-    jobTitle: "IT Infrastructure & Automation Engineer",
-    knowsLanguage: ["en", "es"],
-    sameAs: [site.links.linkedin, site.links.github],
-  },
-  hasOfferCatalog: offerCatalog(),
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#business`,
+      name: site.name,
+      legalName: "Vertex Chaos LLC",
+      url: site.url,
+      email: site.email,
+      description: site.description,
+      areaServed: "US",
+      priceRange: `$${lowestPrice}+`,
+      founder: { "@id": `${site.url}/#person` },
+      hasOfferCatalog: offerCatalog(),
+    },
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.owner,
+      jobTitle: site.title,
+      worksFor: { "@id": `${site.url}/#business` },
+      knowsLanguage: ["en", "es"],
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad del Valle de Atemajac" },
+      sameAs: [site.links.linkedin, site.links.github, site.links.upwork],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
 };
 
-function SectionHeading({ kicker, title, intro, id }: { kicker: string; title: string; intro?: string; id: string }) {
+function SectionHeading({ id, kicker, title, intro }: { id: string; kicker: string; title: string; intro?: string }) {
   return (
     <div className="max-w-2xl">
       <p className="font-mono text-xs uppercase tracking-wider text-brand">{kicker}</p>
-      <h2 id={id} className="mt-3 text-3xl font-medium tracking-tight text-fg sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 text-lg leading-relaxed text-fg-muted">{intro}</p>}
+      <h2 id={id} className="mt-3 text-balance text-3xl font-medium tracking-tight text-fg sm:text-4xl">{title}</h2>
+      {intro && <p className="mt-4 text-pretty text-lg leading-relaxed text-fg-muted">{intro}</p>}
     </div>
   );
 }
 
-const card = "rounded-xl border border-line bg-surface transition-colors hover:border-line-strong";
+const card = "rounded-xl border border-line bg-surface";
+const label = "font-mono text-xs uppercase tracking-wider text-fg-subtle";
 
 export default function Home() {
   return (
@@ -89,123 +185,181 @@ export default function Home() {
           className="pointer-events-none absolute left-1/2 top-[-12rem] h-[28rem] w-[44rem] max-w-[120vw] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-20 text-center sm:px-6 sm:pt-28 md:pb-28">
+        <div className="relative mx-auto max-w-6xl px-5 pb-20 pt-20 text-center sm:px-6 sm:pt-28 md:pb-24">
           <a
-            href="#pricing"
+            href={site.links.upwork}
+            target="_blank"
+            rel="noopener noreferrer"
             className="motion-safe:animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
           >
-            <span className="rounded-full bg-brand/15 px-1.5 py-0.5 font-mono text-[11px] text-brand">Pricing</span>
-            Fixed-price packages from ${lowestPrice}
+            <BadgeCheck size={14} className="text-brand" aria-hidden="true" />
+            Top Rated on Upwork · 100% Job Success
             <ArrowRight size={12} aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
 
           <h1 className="motion-safe:animate-rise mx-auto mt-8 max-w-4xl text-balance text-5xl font-medium leading-[1.05] tracking-tight text-fg [animation-delay:60ms] sm:text-6xl md:text-7xl">
-            Fix it once.
-            <br />
-            <span className="text-brand">Automate it for good.</span>
+            Senior infrastructure engineering, <span className="text-brand">without the full-time hire.</span>
           </h1>
 
           <p className="motion-safe:animate-rise mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted [animation-delay:120ms] sm:text-xl">
-            I&apos;m {site.owner}, an infrastructure engineer with 22 years in enterprise Windows environments.
-            I take fixed-price jobs for small and mid-sized companies: Active Directory and Microsoft 365 audits,
-            cleanups and migrations, plus the automation that keeps them clean.
+            Vertex Chaos is the consulting practice of {site.owner}, a systems architect with 22+ years in enterprise
+            Windows, Linux and cloud infrastructure. Active Directory, Microsoft 365, automation and CI/CD, delivered
+            as fixed-scope engagements.
           </p>
 
           <div className="motion-safe:animate-rise mt-10 flex flex-col items-center justify-center gap-3 [animation-delay:180ms] sm:flex-row">
             <ButtonLink href="#contact" size="lg" className="w-full sm:w-auto">
-              Start a project
+              Discuss a project
             </ButtonLink>
             <ButtonLink href="#pricing" size="lg" variant="secondary" className="w-full sm:w-auto">
-              See pricing
+              View packages from ${lowestPrice}
             </ButtonLink>
           </div>
+        </div>
 
-          <div className="motion-safe:animate-rise mt-16 [animation-delay:240ms]">
-            <p className="font-mono text-xs uppercase tracking-wider text-fg-subtle">Works with your stack</p>
-            <ul className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-sm text-fg-muted">
-              {stack.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </div>
+        {/* Credentials strip */}
+        <div className="relative border-t border-line bg-surface/50">
+          <ul className="mx-auto grid max-w-6xl gap-px px-5 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+            {credentials.map((c) => (
+              <li key={c} className="flex items-center gap-2.5 py-4 text-fg-muted lg:justify-center">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        {/* Services (bento) */}
+        {/* Services */}
         <section aria-labelledby="services-h" id="services" className="py-24">
           <SectionHeading
             id="services-h"
             kicker="Services"
-            title="What I take off your plate"
-            intro="Three kinds of work, all with a defined deliverable. Pick a package or describe the problem and I'll scope it."
+            title="Infrastructure work, done to enterprise standards"
+            intro="The same discipline used in large estates (change control, documentation, rollback plans) applied to small and mid-sized environments."
           />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {serviceCategories.map((cat, i) => {
-              const Icon = categoryIcon[cat.id as keyof typeof categoryIcon] ?? Server;
-              return (
-                <article key={cat.id} className={cn(card, "flex flex-col p-6 sm:p-7", i === 0 && "md:col-span-2")}>
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface-2 text-brand">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <span className="font-mono text-sm text-brand">{categoryFromPrice(cat)}</span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-medium text-fg">{cat.title}</h3>
-                  <p className="mt-2 leading-relaxed text-fg-muted">{cat.summary}</p>
-                  <ul className={cn("mt-6 grid gap-x-6 text-sm", i === 0 && "sm:grid-cols-2")}>
-                    {cat.packages.map((p) => (
-                      <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 border-t border-line py-2.5">
-                        <span className="text-fg">{p.title}</span>
-                        <span className="shrink-0 font-mono text-xs text-fg-subtle">{formatPrice(p)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              );
-            })}
-            <article className={cn(card, "flex flex-col p-6 sm:p-7 md:col-span-2")}>
-              <span className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-surface-2 text-brand">
-                <FileText size={20} aria-hidden="true" />
-              </span>
-              <h3 className="mt-6 text-xl font-medium text-fg">Every job ends in writing</h3>
-              <p className="mt-2 leading-relaxed text-fg-muted">
-                You keep everything, whether or not you hire me again.
-              </p>
-              <ul className="mt-6 grid gap-x-6 text-sm sm:grid-cols-2">
-                {["Findings report with priorities", "Scripts committed to your repo", "Runbook for day-to-day operation", "Rollback plan for every change"].map((d) => (
-                  <li key={d} className="flex items-center gap-2.5 border-t border-line py-2.5 text-fg">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        {/* Results */}
-        <section aria-labelledby="results-h" id="results" className="border-t border-line py-24">
-          <SectionHeading
-            id="results-h"
-            kicker="Results"
-            title="Numbers from recent jobs"
-            intro="Client names and identifying details are withheld."
-          />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {results.map((r) => (
-              <article key={r.label} className={cn(card, "p-6 sm:p-7")}>
-                <p className="font-mono text-3xl font-medium tracking-tight text-brand sm:text-4xl">{r.value}</p>
-                <h3 className="mt-2 text-sm text-fg">{r.label}</h3>
-                <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-fg-muted">{r.body}</p>
+            {capabilities.map((c) => (
+              <article key={c.title} className={cn(card, "flex flex-col p-6 transition-colors hover:border-line-strong sm:p-7", c.span && "md:col-span-2")}>
+                <div className="flex items-start justify-between gap-4">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-surface-2 text-brand">
+                    <c.icon size={20} aria-hidden="true" />
+                  </span>
+                  <span className="text-right font-mono text-sm text-brand">{c.price}</span>
+                </div>
+                <h3 className="mt-6 text-xl font-medium text-fg">{c.title}</h3>
+                <p className="mt-2 leading-relaxed text-fg-muted">{c.body}</p>
+                <ul className={cn("mt-auto grid gap-x-6 pt-6 text-sm", c.span && "sm:grid-cols-2")}>
+                  {c.points.map((p) => (
+                    <li key={p} className="flex items-center gap-2.5 border-t border-line py-2.5 text-fg">
+                      <span className="h-1 w-1 shrink-0 rounded-full bg-fg-subtle" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
         </section>
 
+        {/* Selected work */}
+        <section aria-labelledby="work-h" id="work" className="border-t border-line py-24">
+          <SectionHeading
+            id="work-h"
+            kicker="Selected work"
+            title="Recent engagements"
+            intro="From Upwork contracts and published portfolio work. Client names are withheld."
+          />
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            {work.map((w, i) => (
+              <article key={w.title} className={cn(card, "flex flex-col p-6 sm:p-7", i === 0 && "md:col-span-2")}>
+                <p className={label}>{w.tag}</p>
+                <h3 className="mt-3 text-lg font-medium text-fg">{w.title}</h3>
+                <p className="mt-2 text-pretty leading-relaxed text-fg-muted">{w.body}</p>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-5" aria-label="Technologies">
+                  {w.stack.map((s) => (
+                    <li key={s} className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-xs text-fg-muted">{s}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section aria-labelledby="experience-h" id="experience" className="border-t border-line py-24">
+          <div className="grid gap-12 lg:grid-cols-[2fr_3fr]">
+            <div>
+              <SectionHeading id="experience-h" kicker="Experience" title={site.owner} />
+              <div className="mt-6 space-y-4 text-pretty leading-relaxed text-fg-muted">
+                <p>
+                  I spent most of my career inside large enterprises, most recently as an infrastructure and systems
+                  architect at Daimler Truck North America, running Windows and Linux estates, Active Directory at
+                  scale, virtualization and the automation around them.
+                </p>
+                <p>
+                  Vertex Chaos brings that experience to organizations that don&apos;t have a dedicated infrastructure team,
+                  as clearly scoped projects or ongoing support. I work in English and Spanish, from {site.location}.
+                </p>
+              </div>
+              <dl className="mt-8 grid grid-cols-2 gap-4">
+                {[
+                  ["22+", "years in infrastructure"],
+                  ["100%", "Upwork Job Success"],
+                  ["EN / ES", "native in both"],
+                  ["Top Rated", "on Upwork"],
+                ].map(([v, k]) => (
+                  <div key={k} className={cn(card, "p-4")}>
+                    <dt className="sr-only">{k}</dt>
+                    <dd>
+                      <span className="block font-mono text-2xl font-medium text-fg">{v}</span>
+                      <span className="mt-1 block text-sm text-fg-subtle" aria-hidden="true">{k}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="space-y-4">
+              <div className={cn(card, "p-2")}>
+                <h3 className={cn(label, "px-4 pb-2 pt-4")}>Career</h3>
+                <ol>
+                  {career.map((c) => (
+                    <li key={c.org} className="border-t border-line px-4 py-4 first:border-t-0">
+                      <p className="font-medium text-fg">{c.org}</p>
+                      {c.roles.map((r) => (
+                        <p key={r} className="mt-0.5 text-sm text-fg-muted">{r}</p>
+                      ))}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className={cn(card, "p-6")}>
+                  <h3 className={label}>Education</h3>
+                  <p className="mt-3 font-medium text-fg">Bachelor of Engineering, Electronic Engineering</p>
+                  <p className="mt-1 text-sm text-fg-muted">Universidad del Valle de Atemajac</p>
+                </div>
+                <div className={cn(card, "p-6")}>
+                  <h3 className={label}>Certification</h3>
+                  <p className="mt-3 font-medium text-fg">Microsoft Azure Fundamentals</p>
+                  <p className="mt-1 text-sm text-fg-muted">AZ-900, 2025</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Process */}
         <section aria-labelledby="process-h" id="process" className="border-t border-line py-24">
-          <SectionHeading id="process-h" kicker="Process" title="How a job runs" />
+          <SectionHeading
+            id="process-h"
+            kicker="Engagement model"
+            title="How a project runs"
+            intro="Every engagement follows the same four stages, whatever its size."
+          />
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className={cn(card, "p-6")}>
@@ -222,8 +376,8 @@ export default function Home() {
           <SectionHeading
             id="pricing-h"
             kicker="Pricing"
-            title="Every price, up front"
-            intro={`Fixed prices for defined deliverables. Work that doesn't fit a package is ${site.rate}, quoted before I start.`}
+            title="Published prices, agreed scope"
+            intro={`All prices in USD. Work outside a package is billed at ${site.rate}, estimated in writing before it starts.`}
           />
           <div className="mt-12 space-y-12">
             {serviceCategories.map((cat) => (
@@ -237,7 +391,7 @@ export default function Home() {
                     <li
                       key={p.id}
                       id={p.id}
-                      className="grid gap-3 border-b border-line bg-surface p-5 last:border-b-0 sm:p-6 md:grid-cols-[14rem_1fr_auto] md:items-start md:gap-8"
+                      className="grid gap-3 border-b border-line bg-surface p-5 last:border-b-0 sm:p-6 md:grid-cols-[15rem_1fr_auto] md:items-start md:gap-8"
                     >
                       <div>
                         <h4 className="font-medium text-fg">{p.title}</h4>
@@ -264,32 +418,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* About */}
-        <section aria-labelledby="about-h" id="about" className="border-t border-line py-24">
-          <div className="grid gap-12 lg:grid-cols-[3fr_2fr]">
-            <div>
-              <SectionHeading id="about-h" kicker="About" title={site.owner} />
-              <div className="mt-6 space-y-4 text-lg leading-relaxed text-fg-muted">
-                <p>
-                  I&apos;ve spent 22 years in enterprise infrastructure: multi-site Active Directory forests, Exchange and
-                  Microsoft 365 migrations, Windows Server estates with thousands of users, and the scripts that keep all
-                  of it from needing someone to check it by hand every morning.
-                </p>
-                <p>
-                  Smaller companies have the same problems with nobody whose job it is to fix them. I started Vertex Chaos
-                  to take those jobs directly, with a fixed scope, a fixed price, and documentation good enough that you
-                  don&apos;t need me for the routine work.
-                </p>
-              </div>
-            </div>
-            <dl className={cn(card, "self-start p-2")}>
-              {facts.map(([k, v]) => (
-                <div key={k} className="grid gap-1 border-b border-line px-4 py-3.5 last:border-b-0 sm:grid-cols-[9rem_1fr] sm:gap-4">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-fg-subtle sm:pt-0.5">{k}</dt>
-                  <dd className="text-sm text-fg">{v}</dd>
-                </div>
+        {/* FAQ */}
+        <section aria-labelledby="faq-h" id="faq" className="border-t border-line py-24">
+          <div className="grid gap-12 lg:grid-cols-[2fr_3fr]">
+            <SectionHeading id="faq-h" kicker="FAQ" title="Common questions" />
+            {/* Native <details>: accessible and works without JavaScript. */}
+            <div className={cn(card, "divide-y divide-line")}>
+              {faqs.map((f) => (
+                <details key={f.q} className="group px-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium text-fg [&::-webkit-details-marker]:hidden">
+                    {f.q}
+                    <Plus size={18} className="shrink-0 text-fg-subtle transition-transform group-open:rotate-45" aria-hidden="true" />
+                  </summary>
+                  <p className="pb-5 text-pretty leading-relaxed text-fg-muted">{f.a}</p>
+                </details>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
 
@@ -300,27 +444,31 @@ export default function Home() {
               <SectionHeading
                 id="contact-h"
                 kicker="Contact"
-                title="Tell me what's broken"
-                intro="A few sentences is enough. No RFP, no intro call. On U.S. business days I reply within 4 hours with which package fits, or a quote."
+                title="Start with a short description"
+                intro="Outline your environment and what you need. On U.S. business days you'll get a reply within 4 hours, with a recommended package or a scoped quote."
               />
               <dl className="mt-8 space-y-5 text-sm">
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-fg-subtle">Email</dt>
+                  <dt className={label}>Email</dt>
                   <dd className="mt-1">
                     <a href={mailto} className="font-mono text-fg hover:text-brand">{site.email}</a>
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-fg-subtle">Useful to include</dt>
-                  <dd className="mt-1 text-fg-muted">On-prem, hybrid or cloud; rough user and server count; what&apos;s hurting most; any deadline.</dd>
+                  <dt className={label}>Helpful details</dt>
+                  <dd className="mt-1 text-fg-muted">On-premises, hybrid or cloud; approximate user and server count; the main problem; any deadline.</dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-wider text-fg-subtle">Language</dt>
-                  <dd className="mt-1 text-fg-muted">English or Spanish.</dd>
+                  <dt className={label}>Also on</dt>
+                  <dd className="mt-1 flex gap-4">
+                    <a href={site.links.upwork} target="_blank" rel="noopener noreferrer" className="text-fg-muted hover:text-fg">Upwork</a>
+                    <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-fg-muted hover:text-fg">LinkedIn</a>
+                    <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="text-fg-muted hover:text-fg">GitHub</a>
+                  </dd>
                 </div>
               </dl>
             </div>
-            <div className={cn(card, "p-6 sm:p-8 hover:border-line")}>
+            <div className={cn(card, "p-6 sm:p-8")}>
               <ContactForm />
             </div>
           </div>

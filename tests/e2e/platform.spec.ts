@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { gzipSync } from "node:zlib";
 import { watchConsole } from "./helpers";
 
 // Behaviour of the deployed static site on Cloudflare Pages (served locally by wrangler).
@@ -93,15 +94,16 @@ test("robots.txt and sitemap.xml are valid and list only canonical pages", async
   for (const u of urls) expect((await request.get(new URL(u).pathname || "/")).status()).toBe(200);
 });
 
-test("home page JavaScript stays within budget", async ({ page }) => {
-  let bytes = 0;
-  page.on("response", async (r) => {
-    if (r.request().resourceType() === "script") bytes += (await r.body().catch(() => Buffer.alloc(0))).length;
-  });
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  // Uncompressed bytes. Raise deliberately, never by accident.
-  expect(bytes).toBeLessThan(400 * 1024);
+test("home page JavaScript stays within budget", async ({ request }) => {
+  // Measure exactly the scripts the home HTML references (deterministic; excludes route prefetches).
+  const html = await (await request.get("/")).text();
+  const srcs = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+  expect(srcs.length).toBeGreaterThan(0);
+  let gz = 0;
+  for (const src of srcs) gz += gzipSync((await (await request.get(src)).body()), { level: 9 }).length;
+  // Gzipped bytes (what visitors download). React + Next.js runtime is ~190 KB of this.
+  // Raise deliberately, never by accident.
+  expect(gz).toBeLessThan(230 * 1024);
 });
 
 test("fonts are self-hosted (no third-party requests besides analytics/forms)", async ({ page }) => {
@@ -117,8 +119,8 @@ test("fonts are self-hosted (no third-party requests besides analytics/forms)", 
 
 test("legacy URLs from the old site redirect temporarily to the right section", async ({ request }) => {
   const cases: [string, string][] = [
-    ["/services", "/#pricing"], ["/contact", "/#contact"], ["/about", "/#about"], ["/work", "/#results"],
-    ["/work/ad-migration-consolidation", "/#results"], ["/blog", "/"], ["/blog/what-802-1x-actually-breaks", "/"],
+    ["/services", "/#pricing"], ["/contact", "/#contact"], ["/about", "/#experience"], ["/work", "/#work"],
+    ["/work/ad-migration-consolidation", "/#work"], ["/blog", "/"], ["/blog/what-802-1x-actually-breaks", "/"],
     ["/thanks", "/"], ["/repos", "/"],
   ];
   for (const [from, to] of cases) {

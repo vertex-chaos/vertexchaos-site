@@ -8,17 +8,20 @@ export const site = {
   email: "automation@vertexchaos.com",
   rate: "$117.77/hr",
   formspreeId: "mqevnego",
+  title: "Systems Architect & Automation Consultant",
   description:
-    "Fixed-price Active Directory, Microsoft 365 and ops automation work for small and mid-sized companies, by a U.S.-based engineer with 22 years in enterprise Windows infrastructure.",
+    "Vertex Chaos is the infrastructure consulting practice of Jose Valdes, a systems architect with 22+ years in enterprise Windows, Linux and cloud environments. Active Directory, Microsoft 365, PowerShell and Python automation, CI/CD and AI workflows, delivered as fixed-scope engagements.",
   links: {
     github: "https://github.com/vertex-chaos",
     linkedin: "https://www.linkedin.com/in/javalace/",
+    upwork: "https://www.upwork.com/freelancers/~01cae463b2a11d1fcb",
   },
   nav: [
     { label: "Services", href: "/#services" },
-    { label: "Results", href: "/#results" },
-    { label: "Process", href: "/#process" },
+    { label: "Work", href: "/#work" },
+    { label: "Experience", href: "/#experience" },
     { label: "Pricing", href: "/#pricing" },
+    { label: "FAQ", href: "/#faq" },
   ],
   cta: { label: "Start a project", href: "/#contact" },
 } as const;

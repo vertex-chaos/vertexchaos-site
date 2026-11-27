@@ -38,7 +38,7 @@ test.describe("desktop nav", () => {
   test.skip(({ isMobile }) => isMobile, "desktop only");
   test("links scroll to their sections", async ({ page }) => {
     await page.goto("/");
-    for (const [label, id] of [["Services", "services"], ["Results", "results"], ["Process", "process"], ["Pricing", "pricing"]]) {
+    for (const [label, id] of [["Services", "services"], ["Work", "work"], ["Experience", "experience"], ["Pricing", "pricing"], ["FAQ", "faq"]]) {
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}`)).toBeInViewport();

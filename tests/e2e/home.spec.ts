@@ -9,7 +9,7 @@ test.describe("home page", () => {
     expect(res?.status()).toBe(200);
     await page.waitForLoadState("networkidle");
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toContainText("Fix it once.");
+    await expect(page.locator("h1")).toContainText("Senior infrastructure engineering");
     for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toBeVisible();
     c.assertClean();
   });
@@ -24,8 +24,10 @@ test.describe("home page", () => {
     expect(await meta('meta[property="og:image:alt"]')).toBeTruthy();
     expect(await meta('meta[name="twitter:card"]')).toBe("summary_large_image");
     const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
-    expect(ld["@type"]).toBe("ProfessionalService");
-    expect(ld.hasOfferCatalog.itemListElement.length).toBe(3);
+    const types = ld["@graph"].map((n: { "@type": string }) => n["@type"]);
+    expect(types).toEqual(["ProfessionalService", "Person", "FAQPage"]);
+    expect(ld["@graph"][0].hasOfferCatalog.itemListElement.length).toBe(3);
+    expect(ld["@graph"][2].mainEntity.length).toBeGreaterThan(0);
   });
 
   test("og image and favicon are served", async ({ request }) => {
@@ -113,4 +115,24 @@ test.describe("motion and rendering preferences", () => {
     await page.goto("/");
     for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toBeVisible();
   });
+});
+
+test.describe("FAQ", () => {
+  test("questions expand and collapse with mouse and keyboard", async ({ page }) => {
+    await page.goto("/#faq");
+    const first = page.locator("#faq details").first();
+    await expect(first).not.toHaveAttribute("open", "");
+    await first.locator("summary").click();
+    await expect(first).toHaveAttribute("open", "");
+    await first.locator("summary").focus();
+    await page.keyboard.press("Enter");
+    await expect(first).not.toHaveAttribute("open", "");
+  });
+});
+
+test("no unverified case-study numbers are published", async ({ page }) => {
+  // Guard: these figures were on the old site and are not yet confirmed by the owner.
+  await page.goto("/");
+  const text = await page.locator("main").innerText();
+  for (const s of ["34 → 71", "−60%", "4 h → 15 min", "10,000"]) expect(text).not.toContain(s);
 });
