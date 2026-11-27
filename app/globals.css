@@ -4,7 +4,7 @@
   Design tokens (dark-first). Use semantic classes (bg-bg, bg-surface, border-line,
   text-fg, text-fg-muted, text-brand, ...) instead of raw palette colors.
   Contrast (WCAG 2.x) on bg / surface-2: fg 16.0 / 14.1, fg-muted 9.0 / 8.0,
-  fg-subtle 5.8 / 5.1, brand 9.4 / 8.3, brand-ink on brand 7.7. All pass AA (4.5).
+  fg-subtle 5.8 / 5.1, brand 9.4 / 8.3, btn-fg on btn 6.3 (on btn-hover 5.2). All pass AA (4.5).
 */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -20,8 +20,12 @@
   --color-fg-subtle: #8f8f8f;
   --color-brand: #3ecf8e;
   --color-brand-strong: #24b47e;
-  --color-brand-ink: #0a2a1c;
   --color-danger: #f87171;
+
+  /* Primary buttons: deeper, matte green so the bright brand green stays for text accents. */
+  --color-btn: #0b6b45;
+  --color-btn-hover: #14794f;
+  --color-btn-fg: #f2fdf7;
 
   --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
