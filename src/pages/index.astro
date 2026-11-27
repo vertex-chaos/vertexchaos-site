@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site, testimonials } from "../config/site";
 import Tag from "../components/Tag.astro";
+import { serviceCategories, categoryFromPrice, offerCatalog } from "../data/services";
 
 const homeJsonLd = {
   "@context": "https://schema.org",
@@ -19,49 +20,32 @@ const homeJsonLd = {
     "knowsLanguage": ["en", "es"],
     "sameAs": [site.links.linkedin, site.links.github],
   },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "IT Infrastructure & Automation Services",
-    "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Active Directory Health Check" }, "price": "199", "priceCurrency": "USD" },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "GPO Audit" }, "price": "299", "priceCurrency": "USD" },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "M365 Security Hardening" }, "price": "799", "priceCurrency": "USD" },
-    ],
-  },
+  "hasOfferCatalog": offerCatalog(),
 };
 
-const services = [
+const featured = [
   {
-    icon: "⚙️",
-    title: "Infrastructure & Systems",
-    body: "Active Directory, Windows Server, DNS, email, backup, virtualization, migrations, and hardening.",
-    tags: ["Windows Server", "AD", "DNS", "Linux"],
-    price: "from $199",
+    title: "AD migration & DC consolidation",
+    desc: "Collapsed a multi-domain forest into one clean domain, retired end-of-life DCs, and cut AD object count by 60%.",
+    tags: ["Active Directory", "Migration", "Windows Server"],
+    href: "/work/ad-migration-consolidation",
   },
   {
-    icon: "⚡",
-    title: "Automation & DevOps",
-    body: "PowerShell and Python automation, Docker, CI/CD pipelines, and operational tooling.",
-    tags: ["PowerShell", "Python", "Docker", "CI/CD"],
-    price: "from $299",
-  },
-  {
-    icon: "🤖",
-    title: "AI Enablement",
-    body: "Practical AI workflow integration with n8n and Claude, coding-agent setup, and internal tool acceleration.",
-    tags: ["n8n", "Claude", "Agents", "Workflows"],
-    price: "from $150",
+    title: "M365 migration & security hardening",
+    desc: "Moved a 40-person firm off on-prem Exchange with zero mail loss, then doubled Secure Score (34 → 71) in 30 days.",
+    tags: ["M365", "Security", "Entra ID"],
+    href: "/work/m365-migration-security-hardening",
   },
 ];
 ---
 
-<BaseLayout title={`${site.brand} — IT Infrastructure & Automation`} description={site.subhead} jsonLd={homeJsonLd}>
+<BaseLayout title={`${site.brand} — IT Infrastructure & Automation`} description={site.subhead} jsonLd={homeJsonLd} fullWidth flushFooter>
 
   <!-- Hero -->
-  <section class="-mx-6 -mt-10 bg-slate-900 px-6 py-20 text-white">
+  <section class="bg-slate-900 px-6 py-20 text-white">
     <div class="mx-auto max-w-4xl">
       <div class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-xs text-slate-300 mb-8">
-        <span class="h-2 w-2 rounded-full bg-green-400"></span>
+        <span class="h-2 w-2 rounded-full bg-green-400" aria-hidden="true"></span>
         Available for new projects
       </div>
       <h1 class="text-5xl font-bold tracking-tight leading-tight sm:text-6xl">
@@ -89,16 +73,18 @@ const services = [
   </section>
 
   <!-- Trust bar -->
-  <section class="-mx-6 border-b border-slate-200 bg-white px-6 py-4">
+  <section class="border-b border-slate-200 bg-white px-6 py-4" aria-label="Credentials">
     <div class="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs text-slate-500">
       {site.trustItems.map((item) => (
         <span class="flex items-center gap-1.5">
-          <span class="text-blue-500">✓</span>
+          <span class="text-blue-500" aria-hidden="true">✓</span>
           {item}
         </span>
       ))}
     </div>
   </section>
+
+  <div class="mx-auto max-w-6xl px-6">
 
   <!-- Services -->
   <section class="mt-20">
@@ -107,16 +93,16 @@ const services = [
       <p class="mt-3 text-slate-500 max-w-xl mx-auto">Fixed-scope packages with defined deliverables. No hourly surprises.</p>
     </div>
     <div class="grid gap-6 lg:grid-cols-3">
-      {services.map((svc) => (
-        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
-          <div class="text-3xl mb-4">{svc.icon}</div>
-          <h3 class="text-base font-semibold text-slate-900">{svc.title}</h3>
-          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{svc.body}</p>
+      {serviceCategories.map((cat) => (
+        <a href={`${site.links.services}#${cat.id}`} class="group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm no-underline hover:shadow-md transition-shadow">
+          <div class="text-3xl mb-4" aria-hidden="true">{cat.icon}</div>
+          <h3 class="text-base font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">{cat.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">{cat.summary}</p>
           <div class="mt-4 flex flex-wrap gap-2">
-            {svc.tags.map((t) => <Tag label={t} />)}
+            {cat.homeTags.map((t) => <Tag label={t} />)}
           </div>
-          <p class="mt-4 text-sm font-semibold text-blue-600">{svc.price}</p>
-        </div>
+          <p class="mt-4 text-sm font-semibold text-blue-600">{categoryFromPrice(cat)}</p>
+        </a>
       ))}
     </div>
     <div class="mt-8 text-center">
@@ -163,20 +149,7 @@ const services = [
       <a href="/work" class="text-sm font-semibold text-blue-600 no-underline hover:underline">All case studies →</a>
     </div>
     <div class="grid gap-5 sm:grid-cols-2">
-      {[
-        {
-          title: "AD migration & DC consolidation",
-          desc: "Migrated 10,000+ user accounts across domain restructuring with zero business disruption.",
-          tags: ["Active Directory", "Migration", "Windows Server"],
-          href: "/work/ad-migration-consolidation",
-        },
-        {
-          title: "M365 security hardening",
-          desc: "Raised Microsoft Secure Score from 34 to 71 across a hybrid M365 + Entra ID environment.",
-          tags: ["M365", "Security", "Entra ID"],
-          href: "/work/m365-migration-security-hardening",
-        },
-      ].map((item) => (
+      {featured.map((item) => (
         <a href={item.href} class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm no-underline hover:shadow-md transition-shadow block">
           <h3 class="text-base font-semibold text-slate-900 group-hover:text-blue-600 transition-colors">{item.title}</h3>
           <p class="mt-2 text-sm text-slate-600">{item.desc}</p>
@@ -209,8 +182,10 @@ const services = [
   </section>
   )}
 
+  </div>
+
   <!-- CTA -->
-  <section class="mt-20 -mx-6 bg-blue-600 px-6 py-16 text-white text-center">
+  <section class="mt-20 bg-blue-600 px-6 py-16 text-white text-center">
     <div class="mx-auto max-w-2xl">
       <h2 class="text-3xl font-bold tracking-tight">Ready to fix it for good?</h2>
       <p class="mt-4 text-white/90">

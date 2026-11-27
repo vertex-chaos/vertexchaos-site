@@ -1,22 +1,29 @@
 ---
 import { site } from "../config/site";
+
+const current = Astro.url.pathname.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+const isCurrent = (href: string) => current === href || current.startsWith(`${href}/`);
 ---
 
 <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur-sm">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
 
-    <a href="/" class="flex items-center gap-3 no-underline group">
-      <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-xs font-bold text-white tracking-wider group-hover:bg-blue-600 transition-colors">
+    <a href="/" class="flex items-center gap-3 no-underline group" aria-label={`${site.brand} — home`}>
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-xs font-bold text-white tracking-wider group-hover:bg-blue-600 transition-colors" aria-hidden="true">
         vc
       </span>
       <span class="text-sm font-semibold text-slate-900 tracking-tight">{site.brand}</span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex">
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
       {site.nav.map((n) => (
         <a
-          class="rounded-lg px-3 py-2 text-sm text-slate-600 no-underline hover:bg-slate-100 hover:text-slate-900 transition-colors"
+          class:list={[
+            "rounded-lg px-3 py-2 text-sm no-underline hover:bg-slate-100 hover:text-slate-900 transition-colors",
+            isCurrent(n.href) ? "text-slate-900 font-semibold" : "text-slate-600",
+          ]}
           href={n.href}
+          aria-current={isCurrent(n.href) ? "page" : undefined}
         >
           {n.label}
         </a>
@@ -25,18 +32,21 @@ import { site } from "../config/site";
 
     <div class="flex items-center gap-3">
       <a
-        href={site.links.contact}
+        href={site.cta.href}
         class="hidden md:inline-flex rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white no-underline hover:bg-blue-700 transition-colors shadow-sm"
+        aria-current={isCurrent(site.cta.href) ? "page" : undefined}
       >
-        Contact
+        {site.cta.label}
       </a>
 
       <!-- Hamburger — mobile only -->
       <button
         id="nav-toggle"
+        type="button"
         class="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-lg hover:bg-slate-100 transition-colors"
-        aria-label="Toggle navigation"
+        aria-label="Open navigation"
         aria-expanded="false"
+        aria-controls="mobile-menu"
       >
         <span class="hamburger-bar block h-0.5 w-5 bg-slate-700 transition-all"></span>
         <span class="hamburger-bar block h-0.5 w-5 bg-slate-700 transition-all"></span>
@@ -47,20 +57,25 @@ import { site } from "../config/site";
 
   <!-- Mobile menu -->
   <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-sm">
-    <nav class="mx-auto max-w-6xl flex flex-col px-6 py-4 gap-1">
+    <nav class="mx-auto max-w-6xl flex flex-col px-6 py-4 gap-1" aria-label="Mobile">
       {site.nav.map((n) => (
         <a
-          class="mobile-nav-link rounded-lg px-3 py-3 text-sm text-slate-600 no-underline hover:bg-slate-100 hover:text-slate-900 transition-colors"
+          class:list={[
+            "mobile-nav-link rounded-lg px-3 py-3 text-sm no-underline hover:bg-slate-100 hover:text-slate-900 transition-colors",
+            isCurrent(n.href) ? "text-slate-900 font-semibold" : "text-slate-600",
+          ]}
           href={n.href}
+          aria-current={isCurrent(n.href) ? "page" : undefined}
         >
           {n.label}
         </a>
       ))}
       <a
-        href={site.links.contact}
+        href={site.cta.href}
         class="mobile-nav-link mt-3 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white text-center no-underline hover:bg-blue-700 transition-colors"
+        aria-current={isCurrent(site.cta.href) ? "page" : undefined}
       >
-        Contact
+        {site.cta.label}
       </a>
     </nav>
   </div>
@@ -71,36 +86,46 @@ import { site } from "../config/site";
   const menu = document.getElementById("mobile-menu");
   const bars = document.querySelectorAll(".hamburger-bar");
 
-  function openMenu() {
-    menu!.classList.remove("hidden");
-    toggle!.setAttribute("aria-expanded", "true");
-    bars[0].classList.add("rotate-45", "translate-y-2");
-    bars[1].classList.add("opacity-0");
-    bars[2].classList.add("-rotate-45", "-translate-y-2");
+  if (toggle && menu && bars.length === 3) {
+    const isOpen = () => !menu.classList.contains("hidden");
+
+    const openMenu = () => {
+      menu.classList.remove("hidden");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close navigation");
+      bars[0].classList.add("rotate-45", "translate-y-2");
+      bars[1].classList.add("opacity-0");
+      bars[2].classList.add("-rotate-45", "-translate-y-2");
+    };
+
+    const closeMenu = () => {
+      menu.classList.add("hidden");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation");
+      bars[0].classList.remove("rotate-45", "translate-y-2");
+      bars[1].classList.remove("opacity-0");
+      bars[2].classList.remove("-rotate-45", "-translate-y-2");
+    };
+
+    toggle.addEventListener("click", () => (isOpen() ? closeMenu() : openMenu()));
+
+    // Close on nav link click
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    // Close on outside click
+    document.addEventListener("click", (e) => {
+      const header = document.querySelector("header");
+      if (isOpen() && header && !header.contains(e.target as Node)) closeMenu();
+    });
+
+    // Close on Escape and return focus to the toggle
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
   }
-
-  function closeMenu() {
-    menu!.classList.add("hidden");
-    toggle!.setAttribute("aria-expanded", "false");
-    bars[0].classList.remove("rotate-45", "translate-y-2");
-    bars[1].classList.remove("opacity-0");
-    bars[2].classList.remove("-rotate-45", "-translate-y-2");
-  }
-
-  toggle!.addEventListener("click", () => {
-    menu!.classList.contains("hidden") ? openMenu() : closeMenu();
-  });
-
-  // Close on nav link click
-  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  // Close on outside click
-  document.addEventListener("click", (e) => {
-    const header = document.querySelector("header");
-    if (header && !header.contains(e.target as Node)) {
-      closeMenu();
-    }
-  });
 </script>

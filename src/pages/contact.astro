@@ -1,10 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { site } from "../config/site";
+import { serviceCategories, formatPrice } from "../data/services";
 
 const FORMSPREE_ID = "mqevnego";
----
 
+const input =
+  "focus-ring mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600";
+---
 <BaseLayout title="Contact | vertex_chaos" description="Get in touch with Vertex Chaos. Fixed-price IT infrastructure and AI automation services.">
 
   <div>
@@ -18,7 +21,6 @@ const FORMSPREE_ID = "mqevnego";
 
   <div class="mt-10 grid gap-10 lg:grid-cols-2">
 
-    <!-- Form wrapper — JS swaps this for success message -->
     <div id="form-wrap">
       <form
         id="contact-form"
@@ -26,11 +28,19 @@ const FORMSPREE_ID = "mqevnego";
         method="POST"
         class="space-y-5"
       >
+        <input type="hidden" name="_subject" value="New inquiry via vertexchaos.com" />
+
+        <!-- Honeypot: humans never see or fill this; Formspree drops submissions that do. -->
+        <div class="hidden" aria-hidden="true">
+          <label for="_gotcha">Leave this field empty</label>
+          <input id="_gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div>
           <label for="name" class="block text-sm font-medium text-slate-700">Name</label>
           <input
-            id="name" name="name" type="text" required
-            class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-slate-500 focus:outline-none"
+            id="name" name="name" type="text" required maxlength="100" autocomplete="name"
+            class={input}
             placeholder="Your name"
           />
         </div>
@@ -38,49 +48,67 @@ const FORMSPREE_ID = "mqevnego";
         <div>
           <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
           <input
-            id="email" name="email" type="email" required
-            class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-slate-500 focus:outline-none"
+            id="email" name="email" type="email" required maxlength="254" autocomplete="email"
+            inputmode="email" spellcheck="false"
+            class={input}
             placeholder="you@company.com"
           />
         </div>
 
         <div>
           <label for="type" class="block text-sm font-medium text-slate-700">What do you need?</label>
-          <select
-            id="type" name="project_type"
-            class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-slate-500 focus:outline-none"
-          >
-            <option value="">Select a category</option>
-            <option value="ad-audit">AD Health Check / Audit</option>
-            <option value="ad-cleanup">AD Cleanup Sprint</option>
-            <option value="gpo-audit">GPO Audit</option>
-            <option value="m365">M365 / Entra ID / Security</option>
-            <option value="automation">PowerShell / Python Automation</option>
-            <option value="ai-workflow">AI / n8n Workflow</option>
-            <option value="retainer">Monthly Retainer</option>
-            <option value="other">Something else</option>
+          <select id="type" name="project_type" class={input}>
+            <option value="">Select a package (optional)</option>
+            {serviceCategories.map((cat) => (
+              <optgroup label={cat.title}>
+                {cat.packages.map((p) => (
+                  <option value={`${p.title} (${formatPrice(p)})`} data-service={p.id}>
+                    {p.title} — {formatPrice(p)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+            <optgroup label="Other">
+              <option value="Custom scope / not sure" data-service="other">Something else / not sure</option>
+            </optgroup>
           </select>
         </div>
 
         <div>
           <label for="message" class="block text-sm font-medium text-slate-700">Brief description</label>
           <textarea
-            id="message" name="message" rows="5" required
-            class="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-slate-500 focus:outline-none resize-none"
+            id="message" name="message" rows="5" required maxlength="5000"
+            class={`${input} resize-none`}
             placeholder="What environment are you running? What is causing friction? Rough user/server count helps."
           ></textarea>
         </div>
 
-        <div id="form-error" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
+        <div id="form-error" role="alert" class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"></div>
 
         <button
           type="submit"
           id="submit-btn"
-          class="w-full rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+          class="focus-ring w-full rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
         >
           Send message
         </button>
+
+        <p class="text-xs text-slate-500">
+          Submissions are processed by Formspree. See the <a href="/privacy" class="underline hover:text-slate-900">privacy policy</a>.
+        </p>
       </form>
+
+      <!-- Success state (shown by JS after a successful submit) -->
+      <div id="form-success" hidden tabindex="-1" class="rounded-2xl border border-green-200 bg-green-50 p-8 text-center focus:outline-none">
+        <div class="text-4xl mb-4" aria-hidden="true">✓</div>
+        <h2 class="text-xl font-semibold text-slate-900">Message received</h2>
+        <p class="mt-3 text-sm text-slate-600">
+          I will get back to you within 4 hours on business days.
+        </p>
+        <a href="/" class="mt-6 inline-block rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-slate-800">
+          Back to home
+        </a>
+      </div>
     </div>
 
     <!-- Details -->
@@ -115,13 +143,30 @@ const FORMSPREE_ID = "mqevnego";
 </BaseLayout>
 
 <script>
-  const form = document.getElementById('contact-form') as HTMLFormElement;
-  const wrap = document.getElementById('form-wrap') as HTMLDivElement;
-  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
-  const errBox = document.getElementById('form-error') as HTMLDivElement;
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const success = document.getElementById('form-success') as HTMLDivElement | null;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+  const errBox = document.getElementById('form-error') as HTMLDivElement | null;
+  const select = document.getElementById('type') as HTMLSelectElement | null;
 
-  form.addEventListener('submit', async (e) => {
+  // Preselect a package from ?service=<id> (set by the /services "Get started" links).
+  const wanted = new URLSearchParams(window.location.search).get('service');
+  if (select && wanted) {
+    const opt = Array.from(select.options).find((o) => o.dataset.service === wanted);
+    if (opt) opt.selected = true;
+  }
+
+  const showError = (msg: string) => {
+    if (!errBox || !btn) return;
+    errBox.textContent = msg;
+    errBox.classList.remove('hidden');
+    btn.disabled = false;
+    btn.textContent = 'Send message';
+  };
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (!btn || !errBox) return;
     btn.disabled = true;
     btn.textContent = 'Sending...';
     errBox.classList.add('hidden');
@@ -130,35 +175,23 @@ const FORMSPREE_ID = "mqevnego";
       const res = await fetch(form.action, {
         method: 'POST',
         body: new FormData(form),
-        headers: { 'Accept': 'application/json' },
+        headers: { Accept: 'application/json' },
       });
 
       if (res.ok) {
-        wrap.innerHTML = `
-          <div class="rounded-2xl border border-green-200 bg-green-50 p-8 text-center">
-            <div class="text-4xl mb-4">✓</div>
-            <h2 class="text-xl font-semibold text-slate-900">Message received</h2>
-            <p class="mt-3 text-sm text-slate-600">
-              I will get back to you within 4 hours on business days.
-            </p>
-            <a href="/" class="mt-6 inline-block rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-slate-800">
-              Back to home
-            </a>
-          </div>
-        `;
+        form.hidden = true;
+        if (success) {
+          success.hidden = false;
+          success.focus();
+        }
       } else {
         const data = await res.json().catch(() => ({}));
-        const msg = data?.errors?.map((e: any) => e.message).join(', ') || 'Something went wrong. Try emailing directly.';
-        errBox.textContent = msg;
-        errBox.classList.remove('hidden');
-        btn.disabled = false;
-        btn.textContent = 'Send message';
+        const errors: { message?: string }[] = Array.isArray(data?.errors) ? data.errors : [];
+        const msg = errors.map((er) => er.message).filter(Boolean).join(', ');
+        showError(msg || 'Something went wrong. Try emailing directly.');
       }
     } catch {
-      errBox.textContent = 'Network error. Please try again or email directly.';
-      errBox.classList.remove('hidden');
-      btn.disabled = false;
-      btn.textContent = 'Send message';
+      showError('Network error. Please try again or email directly.');
     }
   });
 </script>

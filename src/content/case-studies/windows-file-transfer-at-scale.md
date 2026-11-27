@@ -2,7 +2,6 @@
 title: "High-volume Windows file transfer automation"
 summary: "Moved large file sets reliably using an input list, with progress reporting and restartable execution."
 tags: ["PowerShell", "Windows Server", "File Ops", "Reliability"]
-when: "Recent"
 repo: "windows-file-transfer-toolkit"
 kind: "client"
 ---

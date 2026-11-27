@@ -2,7 +2,6 @@
 title: "Secure SFTP ingestion automation"
 summary: "Automated retrieval and verification of file drops over SFTP, with predictable logging and safe retries."
 tags: ["PowerShell", "SFTP", "Automation", "Windows"]
-when: "Recent"
 repo: "sftp-ingestion-sample"
 kind: "client"
 ---

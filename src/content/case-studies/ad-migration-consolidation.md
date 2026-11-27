@@ -2,7 +2,6 @@
 title: "Active Directory migration and domain consolidation"
 summary: "Migrated a multi-domain AD forest to a single clean domain, decommissioning legacy DCs and fixing years of accumulated cruft."
 tags: ["Active Directory", "Windows Server", "Migration", "PowerShell"]
-when: "Recent"
 kind: "client"
 ---
 

@@ -1,4 +1,4 @@
-﻿export const site = {
+export const site = {
   brand: "vertex_chaos",
   domain: "vertexchaos.com",
   domainLabel: "vertexchaos.com — consulting",
@@ -35,8 +35,10 @@
     { label: "Work", href: "/work" },
     { label: "Blog", href: "/blog" },
     { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
   ],
+
+  // Primary CTA shown as a button in the header (desktop + mobile menu).
+  cta: { label: "Start a project", href: "/contact" },
 } as const;
 
 export const testimonials: { quote: string; author: string; title: string }[] = [

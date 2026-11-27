@@ -2,7 +2,6 @@
 title: "M365 tenant migration and security hardening"
 summary: "Migrated a small business from a legacy Exchange environment to M365, then hardened the tenant against the most common attack vectors."
 tags: ["M365", "Exchange Online", "Entra ID", "Security", "Migration"]
-when: "Recent"
 kind: "client"
 ---
 

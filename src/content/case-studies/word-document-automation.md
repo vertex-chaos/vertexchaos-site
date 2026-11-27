@@ -2,7 +2,6 @@
 title: "Word document automation for templated output"
 summary: "Automated Word document updates and formatting fixes to remove repetitive manual edits."
 tags: ["PowerShell", "Office Automation", "Docs", "Productivity"]
-when: "Recent"
 repo: "doc-automation-utils"
 kind: "client"
 ---
