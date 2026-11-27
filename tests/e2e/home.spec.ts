@@ -130,11 +130,26 @@ test.describe("FAQ", () => {
   });
 });
 
-test("no unverified case-study numbers are published", async ({ page }) => {
-  // Guard: these figures were on the old site and are not yet confirmed by the owner.
+test("owner-confirmed case-study results are shown", async ({ page }) => {
   await page.goto("/");
-  const text = await page.locator("main").innerText();
-  for (const s of ["34 → 71", "−60%", "4 h → 15 min", "10,000"]) expect(text).not.toContain(s);
+  const results = page.locator("#work [aria-label='Results'] li");
+  for (const s of ["Secure Score 34 → 71 in 30 days", "AD object count reduced by 60%", "Average response time 4 h → under 15 min"]) {
+    await expect(results.filter({ hasText: s })).toHaveCount(1);
+  }
+  // "10,000+ accounts" contradicted the source case study (user count withheld); keep it off the site.
+  expect(await page.locator("main").innerText()).not.toContain("10,000");
+});
+
+test("former employer is never named", async ({ page }) => {
+  for (const path of ["/", "/privacy", "/does-not-exist"]) {
+    await page.goto(path);
+    expect(await page.content()).not.toMatch(/daimler/i);
+  }
+});
+
+test("no reply-time commitment is published", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("body").innerText()).not.toMatch(/repl(y|ies) within|within \d+ (business )?hours? (of|on)|response within/i);
 });
 
 test("no prices are published on the page or in structured data", async ({ page }) => {

@@ -73,7 +73,7 @@ export function ContactForm() {
       <div ref={successRef} tabIndex={-1} role="status" className="rounded-lg border border-brand/40 bg-brand/5 p-8 focus:outline-none">
         <p className="font-mono text-xs uppercase tracking-wider text-brand">Sent</p>
         <h3 className="mt-2 text-xl font-medium text-fg">Thanks, I have your message.</h3>
-        <p className="mt-2 text-fg-muted">On U.S. business days I reply within 4 hours.</p>
+        <p className="mt-2 text-fg-muted">You&apos;ll get a reply by email.</p>
       </div>
     );
   }

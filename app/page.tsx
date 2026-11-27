@@ -42,19 +42,43 @@ const capabilities = [
   },
 ];
 
-// Real engagements (Upwork contracts and portfolio). Anonymized.
-const work = [
+// Real engagements (Upwork contracts, portfolio and owner-confirmed case studies). Anonymized.
+type Work = { tag: string; title: string; body: string; stack: string[]; results?: string[]; span?: boolean };
+const work: Work[] = [
   {
     tag: "Ongoing since 2024",
+    span: true,
     title: "Active Directory maintenance for a U.S. independent pharmacy",
     body: "Ongoing Active Directory administration and maintenance for a small healthcare business, under a long-running retainer.",
     stack: ["Active Directory", "Windows Server"],
   },
   {
+    tag: "Professional services firm",
+    title: "Exchange to Microsoft 365 migration and tenant hardening",
+    body: "Moved a 40-person firm off an end-of-life on-premises Exchange server, then hardened the tenant: legacy authentication blocked, Conditional Access, phased MFA rollout, Defender for Business baseline, and SPF, DKIM and DMARC.",
+    results: ["Secure Score 34 → 71 in 30 days", "No mail lost during cutover", "MFA on all users within 72 hours"],
+    stack: ["Microsoft 365", "Exchange Online", "Entra ID"],
+  },
+  {
+    tag: "Multi-domain organization",
+    title: "Active Directory consolidation",
+    body: "Consolidated a forest grown through acquisitions into a single domain: full audit, FSMO migration plan, staged decommission of end-of-life domain controllers with DNS validation at each step, and a new OU structure.",
+    results: ["AD object count reduced by 60%", "40+ redundant or conflicting GPOs removed", "Replication clean on a supported OS"],
+    stack: ["Active Directory", "Group Policy", "PowerShell"],
+  },
+  {
     tag: "Portfolio",
+    span: true,
     title: "Legacy PHP 5.6 application: security audit and rewrite",
     body: "A purpose-built scanner found 52 issues, 22 of them critical. Analysis ran on a copy in a sealed, read-only sandbox; the rewrite on PHP 8.3 and MySQL 8 closes all 13 reproduced exploits and passes 23 of 23 checks.",
     stack: ["PHP 8.3", "MySQL 8", "Docker", "Security"],
+  },
+  {
+    tag: "Service business",
+    title: "Support triage with n8n and Claude",
+    body: "Pipeline that classifies incoming requests, drafts context-aware replies with Claude, and opens tickets with priority and draft attached. Low-confidence drafts go to a person; every AI-assisted action is logged.",
+    results: ["Average response time 4 h → under 15 min", "80% of routine requests automated"],
+    stack: ["n8n", "Claude API", "Python"],
   },
   {
     tag: "Software company",
@@ -77,8 +101,8 @@ const work = [
 ];
 
 const career = [
-  { org: "Daimler Truck North America", roles: ["IT Infrastructure & Systems Architect IV (DevOps)", "IT Systems Engineer, Team Lead"] },
-  { org: "Daimler Vehículos Comerciales México", roles: ["Server Administrator"] },
+  { org: "Global commercial-vehicle manufacturer, U.S.", roles: ["IT Infrastructure & Systems Architect IV (DevOps)", "IT Systems Engineer, Team Lead"] },
+  { org: "Global commercial-vehicle manufacturer, Mexico", roles: ["Server Administrator"] },
   { org: "Microsoft (vendor)", roles: ["Support Analyst"] },
   { org: "INTERCALL de México", roles: ["Software Engineer"] },
   { org: "Grupo Bocar", roles: ["Systems Analyst"] },
@@ -242,14 +266,24 @@ export default function Home() {
             id="work-h"
             kicker="Selected work"
             title="Recent engagements"
-            intro="From Upwork contracts and published portfolio work. Client names are withheld."
+            intro="From client engagements and published portfolio work. Client names and identifying details are withheld."
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {work.map((w, i) => (
-              <article key={w.title} className={cn(card, "flex flex-col p-6 sm:p-7", i === 0 && "md:col-span-2")}>
+            {work.map((w) => (
+              <article key={w.title} className={cn(card, "flex flex-col p-6 sm:p-7", w.span && "md:col-span-2")}>
                 <p className={label}>{w.tag}</p>
                 <h3 className="mt-3 text-lg font-medium text-fg">{w.title}</h3>
                 <p className="mt-2 text-pretty leading-relaxed text-fg-muted">{w.body}</p>
+                {w.results && (
+                  <ul className="mt-5 grid gap-2 text-sm" aria-label="Results">
+                    {w.results.map((r) => (
+                      <li key={r} className="flex items-start gap-2.5 text-fg">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 <ul className="mt-auto flex flex-wrap gap-2 pt-5" aria-label="Technologies">
                   {w.stack.map((s) => (
                     <li key={s} className="rounded-md border border-line bg-surface-2 px-2 py-0.5 font-mono text-xs text-fg-muted">{s}</li>
@@ -268,7 +302,7 @@ export default function Home() {
               <div className="mt-6 space-y-4 text-pretty leading-relaxed text-fg-muted">
                 <p>
                   I spent most of my career inside large enterprises, most recently as an infrastructure and systems
-                  architect at Daimler Truck North America, running Windows and Linux estates, Active Directory at
+                  architect at a global commercial-vehicle manufacturer, running Windows and Linux estates, Active Directory at
                   scale, virtualization and the automation around them.
                 </p>
                 <p>
@@ -414,7 +448,7 @@ export default function Home() {
                 id="contact-h"
                 kicker="Contact"
                 title="Start with a short description"
-                intro="Outline your environment and what you need. On U.S. business days you'll get a reply within 4 hours, with a recommended package or a scoped quote."
+                intro="Outline your environment and what you need. You'll get a reply by email with a recommended package or a scoped quote."
               />
               <dl className="mt-8 space-y-5 text-sm">
                 <div>

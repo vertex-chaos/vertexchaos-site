@@ -85,6 +85,11 @@ test.describe("mobile menu", () => {
     await page.getByRole("button", { name: "Close menu" }).click();
     await expect(page.getByRole("dialog")).toBeHidden();
     await page.getByRole("button", { name: "Open menu" }).click();
+    // Wait until the dialog is open and settled: Radix attaches its outside-click listener after mount.
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(page.getByRole("button", { name: "Close menu" })).toBeVisible();
+    await dialog.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((a) => a.finished)));
     await page.mouse.click(10, page.viewportSize()!.height - 10);
     await expect(page.getByRole("dialog")).toBeHidden();
   });
