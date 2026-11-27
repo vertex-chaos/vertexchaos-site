@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { serviceCategories, formatPrice } from "@/lib/services";
+import { serviceCategories } from "@/lib/services";
 import { LIMITS, formspreeError, serviceFromSearch } from "@/lib/form";
 import { site, mailto } from "@/lib/site";
 import { buttonStyles } from "./button";
@@ -39,7 +39,7 @@ export function ContactForm() {
     const data = new FormData(e.currentTarget);
     const service = String(data.get("service") ?? "");
     const pkg = serviceCategories.flatMap((c) => c.packages).find((p) => p.id === service);
-    data.set("package", pkg ? `${pkg.title} (${formatPrice(pkg)})` : service === "other" ? "Something else" : "Not specified");
+    data.set("package", pkg ? pkg.title : service === "other" ? "Something else" : "Not specified");
 
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
@@ -111,7 +111,7 @@ export function ContactForm() {
           {serviceCategories.map((cat) => (
             <optgroup key={cat.id} label={cat.title}>
               {cat.packages.map((p) => (
-                <option key={p.id} value={p.id}>{p.title} · {formatPrice(p)}</option>
+                <option key={p.id} value={p.id}>{p.title}</option>
               ))}
             </optgroup>
           ))}

@@ -1,7 +1,7 @@
 # Legacy URLs from the Astro site. 302 (temporary) on purpose: these pages are
 # being rebuilt, and browsers cache 301s indefinitely. Switch to 301 or remove
 # each line when its real page ships. Docs: https://developers.cloudflare.com/pages/configuration/redirects/
-/services      /#pricing   302
+/services      /#packages  302
 /contact       /#contact   302
 /about         /#experience 302
 /work          /#work      302

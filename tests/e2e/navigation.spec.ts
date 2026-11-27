@@ -22,15 +22,15 @@ test("focus indicator is visible on keyboard focus", async ({ page }) => {
 
 test("sticky header stays visible after scrolling", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#pricing").scrollIntoViewIfNeeded();
+  await page.locator("#packages").scrollIntoViewIfNeeded();
   await expect(page.locator("header").first()).toBeInViewport();
 });
 
 test("anchored section headings are not hidden under the sticky header", async ({ page }) => {
-  await page.goto("/#pricing");
+  await page.goto("/#packages");
   await page.waitForTimeout(400);
   const headerBottom = await page.locator("header").first().evaluate((h) => h.getBoundingClientRect().bottom);
-  const top = await page.locator("#pricing-h").evaluate((h) => h.getBoundingClientRect().top);
+  const top = await page.locator("#packages-h").evaluate((h) => h.getBoundingClientRect().top);
   expect(top).toBeGreaterThanOrEqual(headerBottom);
 });
 
@@ -38,7 +38,7 @@ test.describe("desktop nav", () => {
   test.skip(({ isMobile }) => isMobile, "desktop only");
   test("links scroll to their sections", async ({ page }) => {
     await page.goto("/");
-    for (const [label, id] of [["Services", "services"], ["Work", "work"], ["Experience", "experience"], ["Pricing", "pricing"], ["FAQ", "faq"]]) {
+    for (const [label, id] of [["Services", "services"], ["Work", "work"], ["Experience", "experience"], ["Packages", "packages"], ["FAQ", "faq"]]) {
       await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}`)).toBeInViewport();
@@ -73,10 +73,10 @@ test.describe("mobile menu", () => {
   test("link closes the menu and lands on the section", async ({ page }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
-    await page.getByRole("dialog").getByRole("link", { name: "Pricing" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "Packages" }).click();
     await expect(page.getByRole("dialog")).toBeHidden();
-    await expect(page).toHaveURL(/#pricing$/);
-    await expect(page.locator("#pricing")).toBeInViewport();
+    await expect(page).toHaveURL(/#packages$/);
+    await expect(page.locator("#packages")).toBeInViewport();
   });
 
   test("close button and overlay click both close", async ({ page }) => {
@@ -124,6 +124,6 @@ test.describe("without JavaScript", () => {
   test("mobile users still get navigation links", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobile only");
     await page.goto("/");
-    await expect(page.getByRole("navigation", { name: "Main (no script)" }).getByRole("link", { name: "Pricing" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main (no script)" }).getByRole("link", { name: "Packages" })).toBeVisible();
   });
 });

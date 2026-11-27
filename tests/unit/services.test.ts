@@ -11,7 +11,7 @@ describe("service data integrity", () => {
   it("has unique category ids that don't collide with package ids or page anchors", () => {
     const cats = serviceCategories.map((c) => c.id);
     expect(new Set(cats).size).toBe(cats.length);
-    const reserved = ["main", "services", "work", "experience", "process", "pricing", "faq", "contact", ...allPackages.map((p) => p.id)];
+    const reserved = ["main", "services", "work", "experience", "process", "packages", "faq", "contact", ...allPackages.map((p) => p.id)];
     for (const c of cats) expect(reserved).not.toContain(c);
   });
 
@@ -57,14 +57,11 @@ describe("contactHref", () => {
 });
 
 describe("offerCatalog", () => {
-  it("contains every package exactly once with USD pricing", () => {
+  it("contains every package exactly once and publishes no prices", () => {
     const cat = offerCatalog();
     const offers = cat.itemListElement.flatMap((c) => c.itemListElement);
     expect(offers).toHaveLength(allPackages.length);
-    for (const o of offers) {
-      expect(o.priceCurrency).toBe("USD");
-      expect("price" in o || "priceSpecification" in o).toBe(true);
-    }
+    for (const o of offers) expect(JSON.stringify(o)).not.toMatch(/price/i);
     expect(() => JSON.stringify(cat)).not.toThrow();
   });
 });

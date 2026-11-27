@@ -20,10 +20,10 @@ export const site = {
     { label: "Services", href: "/#services" },
     { label: "Work", href: "/#work" },
     { label: "Experience", href: "/#experience" },
-    { label: "Pricing", href: "/#pricing" },
+    { label: "Packages", href: "/#packages" },
     { label: "FAQ", href: "/#faq" },
   ],
-  cta: { label: "Start a project", href: "/#contact" },
+  cta: { label: "Get in touch", href: "/#contact" },
 } as const;
 
 export const mailto = `mailto:${site.email}`;

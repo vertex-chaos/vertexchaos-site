@@ -12,4 +12,4 @@ export function watchConsole(page: Page, opts: { allow?: RegExp[] } = {}) {
   return { assertClean: () => expect(problems, problems.join("\n")).toEqual([]) };
 }
 
-export const SECTIONS = ["services", "work", "experience", "process", "pricing", "faq", "contact"] as const;
+export const SECTIONS = ["services", "work", "experience", "process", "packages", "faq", "contact"] as const;

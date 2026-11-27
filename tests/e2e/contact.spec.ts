@@ -28,7 +28,7 @@ test("successful submit shows confirmation, moves focus, sends expected fields",
   const ok = page.getByRole("status");
   await expect(ok).toContainText("Thanks");
   await expect(ok).toBeFocused();
-  for (const f of ["Test Person", "test@example.com", "_subject", "_gotcha", "Group Policy Audit ($299)"]) expect(body).toContain(f);
+  for (const f of ["Test Person", "test@example.com", "_subject", "_gotcha", "Group Policy Audit"]) expect(body).toContain(f);
   c.assertClean();
 });
 
@@ -101,9 +101,9 @@ test("unknown or hostile ?service= values are ignored", async ({ page }) => {
   }
 });
 
-test("pricing 'Get started' buttons preselect their package", async ({ page }) => {
+test("package 'Request a quote' buttons preselect their package", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Get started: Active Directory Remediation" }).click();
+  await page.getByRole("link", { name: "Request a quote: Active Directory Remediation" }).click();
   await expect(page).toHaveURL(/\?service=ad-cleanup-sprint#contact$/);
   await expect(page.getByLabel(/Package/)).toHaveValue("ad-cleanup-sprint");
 });

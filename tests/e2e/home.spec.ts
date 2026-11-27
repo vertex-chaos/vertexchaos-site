@@ -136,3 +136,15 @@ test("no unverified case-study numbers are published", async ({ page }) => {
   const text = await page.locator("main").innerText();
   for (const s of ["34 → 71", "−60%", "4 h → 15 min", "10,000"]) expect(text).not.toContain(s);
 });
+
+test("no prices are published on the page or in structured data", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("body").innerText()).not.toMatch(/\$\s?\d/);
+  expect(await page.content()).not.toMatch(/priceRange|priceCurrency|"price"/);
+  for (const o of await page.locator("#service option").allTextContents()) expect(o).not.toMatch(/\$/);
+});
+
+test("primary calls to action invite contact, not commitment", async ({ page }) => {
+  await page.goto("/");
+  expect(await page.locator("body").innerText()).not.toMatch(/start a project/i);
+});

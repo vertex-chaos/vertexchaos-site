@@ -47,7 +47,7 @@ tests/e2e/           Playwright
 
 ## Common edits
 
-- **Change a price or package:** edit `lib/services.ts`. The services grid, pricing section, contact form dropdown and JSON-LD all read from it. Never rename an existing package `id` (it is used in `?service=` links).
+- **Change a package:** edit `lib/services.ts`. The packages section, contact form dropdown and JSON-LD read from it. Prices are kept in the data but are not published anywhere (a test enforces this); `formatPrice` is ready if that changes. Never rename an existing package `id` (it is used in `?service=` links).
 - **Change contact details or nav:** `lib/site.ts`.
 - **Add a page:** create `app/<route>/page.tsx` with a `metadata` export (title, description, `alternates.canonical`), add the route to `app/sitemap.ts`, remove any matching line in `public/_redirects`, add an E2E test.
 - **Colors and fonts:** tokens in `app/globals.css`. The contrast ratios are listed there; re-check them if you change a color.

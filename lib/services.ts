@@ -37,7 +37,7 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: "Fixed-scope assessments and remediation. Written deliverables, no mandatory meetings.",
     summary:
       "Assessment, remediation and migration of Active Directory, Group Policy, Windows Server and Microsoft 365 environments.",
-    cta: "Get started",
+    cta: "Request a quote",
     packages: [
       {
         id: "ad-health-check",
@@ -87,7 +87,7 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: "Built on the systems you already run, documented and handed over.",
     summary:
       "Workflow automation with n8n, Python and the Claude API: intake, classification, routing and reporting, with a person in the loop where it matters.",
-    cta: "Get started",
+    cta: "Request a quote",
     packages: [
       {
         id: "ai-workflow-integration",
@@ -121,7 +121,7 @@ export const serviceCategories: ServiceCategory[] = [
     tagline: "Monthly hours for ongoing care. The first month establishes a baseline. Cancel anytime.",
     summary:
       "Recurring health checks, license and backup reviews, and a standing automation budget for environments that need steady attention.",
-    cta: "Start a retainer",
+    cta: "Request a quote",
     packages: [
       {
         id: "retainer-maintenance",
@@ -172,7 +172,7 @@ export function contactHref(id: string): string {
   return `/?service=${encodeURIComponent(id)}#contact`;
 }
 
-/** schema.org OfferCatalog built from the same data. */
+/** schema.org OfferCatalog from the same data. Prices are deliberately omitted: they are not shown on the site. */
 export function offerCatalog() {
   return {
     "@type": "OfferCatalog",
@@ -183,27 +183,7 @@ export function offerCatalog() {
       itemListElement: c.packages.map((p) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: p.title, description: p.body },
-        url: `https://vertexchaos.com/#pricing`,
-        priceCurrency: "USD",
-        ...(p.period === "month"
-          ? {
-              priceSpecification: {
-                "@type": "UnitPriceSpecification",
-                price: p.price,
-                priceCurrency: "USD",
-                unitCode: "MON",
-                billingDuration: "P1M",
-              },
-            }
-          : p.from
-            ? {
-                priceSpecification: {
-                  "@type": "PriceSpecification",
-                  minPrice: p.price,
-                  priceCurrency: "USD",
-                },
-              }
-            : { price: p.price }),
+        url: `https://vertexchaos.com/#${p.id}`,
       })),
     })),
   };

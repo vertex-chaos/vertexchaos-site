@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { cn } from "@/lib/cn";
 import { mailto, site } from "@/lib/site";
-import { categoryFromPrice, contactHref, formatPrice, offerCatalog, serviceCategories } from "@/lib/services";
+import { contactHref, offerCatalog, serviceCategories } from "@/lib/services";
 
 /*
   Content rules for this page:
@@ -12,15 +12,6 @@ import { categoryFromPrice, contactHref, formatPrice, offerCatalog, serviceCateg
   - Client names are never published; describe the client's type instead.
 */
 
-const lowestPrice = Math.min(...serviceCategories.flatMap((c) => c.packages.map((p) => p.price)));
-const category = (id: string) => serviceCategories.find((c) => c.id === id)!;
-
-const credentials = [
-  "22+ years in enterprise IT",
-  "Formerly Daimler Truck North America",
-  "Native English and Spanish",
-  "Microsoft AZ-900 certified",
-];
 
 const capabilities = [
   {
@@ -28,7 +19,6 @@ const capabilities = [
     title: "Identity & Windows infrastructure",
     body: "Active Directory health, migration and remediation; Group Policy; Windows Server; Microsoft 365 and Entra ID security baselines.",
     points: ["AD assessments and cleanup", "Active Directory migrations", "Group Policy audit and automation", "Microsoft 365 security baseline"],
-    price: categoryFromPrice(category("infrastructure")),
     span: true,
   },
   {
@@ -36,21 +26,18 @@ const capabilities = [
     title: "Automation & DevOps",
     body: "PowerShell and Python automation, CI/CD pipelines, and infrastructure as code for Azure, AWS and on-premises estates.",
     points: ["GitHub Actions, Jenkins, Azure DevOps", "Terraform and Ansible", "VMware PowerCLI"],
-    price: `${site.rate}, scoped up front`,
   },
   {
     icon: Bot,
     title: "AI-assisted operations",
     body: "n8n and Claude workflows that triage, summarize and route operational work, plus AI-assisted audits of legacy applications.",
     points: ["Ticket and alert triage", "Legacy code assessment", "Claude Code enablement"],
-    price: categoryFromPrice(category("ai-automation")),
   },
   {
     icon: CalendarClock,
     title: "Managed support",
     body: "A fixed number of hours each month for environments that need steady attention: health checks, license and backup reviews, and ongoing automation.",
     points: ["Monthly written report", "Standing automation budget", "Priority incident response"],
-    price: categoryFromPrice(category("retainers")),
     span: true,
   },
 ];
@@ -98,7 +85,7 @@ const career = [
 ];
 
 const steps = [
-  { title: "Scope", body: "You describe the environment and the problem. You receive a written scope with deliverables, timeline and a fixed price." },
+  { title: "Scope", body: "You describe the environment and the problem. You receive a written scope with deliverables, timeline and a fixed quote." },
   { title: "Assess", body: "Read-only discovery first. Findings are documented before any change is proposed, so you can stop after the assessment." },
   { title: "Implement", body: "Changes are staged, tested first (-WhatIf, pilot OUs, non-production) and each one has a rollback plan." },
   { title: "Hand over", body: "Scripts go into your repository, with a runbook your team can operate without me." },
@@ -107,7 +94,7 @@ const steps = [
 const faqs = [
   {
     q: "How are engagements priced?",
-    a: `Packages have fixed prices, listed on this page. Work that doesn't fit a package is billed at ${site.rate}, with an estimate agreed in writing before work starts.`,
+    a: "Every engagement is quoted in writing before work starts. Packages have a fixed quote; anything outside a package is estimated up front, so there are no surprise invoices.",
   },
   {
     q: "Do you need administrator access to our environment?",
@@ -139,7 +126,6 @@ const jsonLd = {
       email: site.email,
       description: site.description,
       areaServed: "US",
-      priceRange: `$${lowestPrice}+`,
       founder: { "@id": `${site.url}/#person` },
       hasOfferCatalog: offerCatalog(),
     },
@@ -210,25 +196,14 @@ export default function Home() {
 
           <div className="motion-safe:animate-rise mt-10 flex flex-col items-center justify-center gap-3 [animation-delay:180ms] sm:flex-row">
             <ButtonLink href="#contact" size="lg" className="w-full sm:w-auto">
-              Discuss a project
+              Get in touch
             </ButtonLink>
-            <ButtonLink href="#pricing" size="lg" variant="secondary" className="w-full sm:w-auto">
-              View packages from ${lowestPrice}
+            <ButtonLink href="#packages" size="lg" variant="secondary" className="w-full sm:w-auto">
+              View packages
             </ButtonLink>
           </div>
         </div>
 
-        {/* Credentials strip */}
-        <div className="relative border-t border-line bg-surface/50">
-          <ul className="mx-auto grid max-w-6xl gap-px px-5 text-sm sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
-            {credentials.map((c) => (
-              <li key={c} className="flex items-center gap-2.5 py-4 text-fg-muted lg:justify-center">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                {c}
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
@@ -243,12 +218,9 @@ export default function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {capabilities.map((c) => (
               <article key={c.title} className={cn(card, "flex flex-col p-6 transition-colors hover:border-line-strong sm:p-7", c.span && "md:col-span-2")}>
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-surface-2 text-brand">
-                    <c.icon size={20} aria-hidden="true" />
-                  </span>
-                  <span className="text-right font-mono text-sm text-brand">{c.price}</span>
-                </div>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-surface-2 text-brand">
+                  <c.icon size={20} aria-hidden="true" />
+                </span>
                 <h3 className="mt-6 text-xl font-medium text-fg">{c.title}</h3>
                 <p className="mt-2 leading-relaxed text-fg-muted">{c.body}</p>
                 <ul className={cn("mt-auto grid gap-x-6 pt-6 text-sm", c.span && "sm:grid-cols-2")}>
@@ -371,13 +343,13 @@ export default function Home() {
           </ol>
         </section>
 
-        {/* Pricing */}
-        <section aria-labelledby="pricing-h" id="pricing" className="border-t border-line py-24">
+        {/* Packages */}
+        <section aria-labelledby="packages-h" id="packages" className="border-t border-line py-24">
           <SectionHeading
-            id="pricing-h"
-            kicker="Pricing"
-            title="Published prices, agreed scope"
-            intro={`All prices in USD. Work outside a package is billed at ${site.rate}, estimated in writing before it starts.`}
+            id="packages-h"
+            kicker="Packages"
+            title="Defined scope, defined deliverables"
+            intro="Each package has a fixed scope and a written deliverable. Request a quote, or describe something that doesn't fit and I'll scope it."
           />
           <div className="mt-12 space-y-12">
             {serviceCategories.map((cat) => (
@@ -395,10 +367,7 @@ export default function Home() {
                     >
                       <div>
                         <h4 className="font-medium text-fg">{p.title}</h4>
-                        <p className="mt-1 font-mono text-sm text-brand">
-                          {formatPrice(p)}
-                          {p.meta && <span className="text-fg-subtle"> · {p.meta}</span>}
-                        </p>
+                        {p.meta && <p className="mt-1 font-mono text-sm text-fg-subtle">{p.meta}</p>}
                       </div>
                       <p className="text-sm leading-relaxed text-fg-muted">{p.body}</p>
                       <ButtonLink
