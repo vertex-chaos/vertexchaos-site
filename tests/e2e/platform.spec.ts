@@ -119,7 +119,7 @@ test("fonts are self-hosted (no third-party requests besides analytics/forms)", 
 
 test("legacy URLs from the old site redirect temporarily to the right section", async ({ request }) => {
   const cases: [string, string][] = [
-    ["/services", "/#packages"], ["/contact", "/#contact"], ["/about", "/#experience"], ["/work", "/#work"],
+    ["/services", "/#packages"], ["/contact", "/#contact"], ["/about", "/#about"], ["/work", "/#work"],
     ["/work/ad-migration-consolidation", "/#work"], ["/blog", "/"], ["/blog/what-802-1x-actually-breaks", "/"],
     ["/thanks", "/"], ["/repos", "/"],
   ];

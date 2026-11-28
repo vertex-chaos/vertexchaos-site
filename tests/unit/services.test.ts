@@ -11,7 +11,7 @@ describe("service data integrity", () => {
   it("has unique category ids that don't collide with package ids or page anchors", () => {
     const cats = serviceCategories.map((c) => c.id);
     expect(new Set(cats).size).toBe(cats.length);
-    const reserved = ["main", "services", "work", "experience", "process", "packages", "faq", "contact", ...allPackages.map((p) => p.id)];
+    const reserved = ["main", "services", "work", "about", "process", "packages", "faq", "contact", ...allPackages.map((p) => p.id)];
     for (const c of cats) expect(reserved).not.toContain(c);
   });
 

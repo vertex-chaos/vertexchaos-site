@@ -200,3 +200,14 @@ test("brand is never title-cased as 'Vertex Chaos'", async ({ page }) => {
     expect(await page.content()).not.toContain("Vertex Chaos");
   }
 });
+
+test("no résumé content: no career history, employers, education or certifications", async ({ page }) => {
+  await page.goto("/");
+  for (const h of ["Career", "Education", "Certification"]) {
+    await expect(page.getByRole("heading", { name: h, exact: true })).toHaveCount(0);
+  }
+  const html = await page.content();
+  for (const s of ["commercial-vehicle", "INTERCALL", "Grupo Bocar", "Atemajac", "AZ-900", "Support Analyst", "alumniOf"]) {
+    expect(html).not.toContain(s);
+  }
+});

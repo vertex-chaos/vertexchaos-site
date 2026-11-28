@@ -100,14 +100,6 @@ const work: Work[] = [
   },
 ];
 
-const career = [
-  { org: "Global commercial-vehicle manufacturer, U.S.", roles: ["IT Infrastructure & Systems Architect IV (DevOps)", "IT Systems Engineer, Team Lead"] },
-  { org: "Global commercial-vehicle manufacturer, Mexico", roles: ["Server Administrator"] },
-  { org: "Microsoft (vendor)", roles: ["Support Analyst"] },
-  { org: "INTERCALL de México", roles: ["Software Engineer"] },
-  { org: "Grupo Bocar", roles: ["Systems Analyst"] },
-];
-
 const steps = [
   { title: "Scope", body: "You describe the environment and the problem. You receive a written scope with deliverables, timeline and a fixed quote." },
   { title: "Assess", body: "Read-only discovery first. Findings are documented before any change is proposed, so you can stop after the assessment." },
@@ -159,7 +151,6 @@ const jsonLd = {
       jobTitle: site.title,
       worksFor: { "@id": `${site.url}/#business` },
       knowsLanguage: ["en", "es"],
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad del Valle de Atemajac" },
       sameAs: [site.links.linkedin, site.links.github, site.links.upwork],
     },
     {
@@ -293,67 +284,39 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Experience */}
-        <section aria-labelledby="experience-h" id="experience" className="border-t border-line py-24">
-          <div className="grid gap-12 lg:grid-cols-[2fr_3fr]">
+        {/* About */}
+        <section aria-labelledby="about-h" id="about" className="border-t border-line py-24">
+          <div className="grid items-start gap-12 lg:grid-cols-2">
             <div>
-              <SectionHeading id="experience-h" kicker="Experience" title={site.owner} />
+              <SectionHeading id="about-h" kicker="About" title="Enterprise experience, sized for your team" />
               <div className="mt-6 space-y-4 text-pretty leading-relaxed text-fg-muted">
                 <p>
-                  I spent most of my career inside large enterprises, most recently as an infrastructure and systems
-                  architect at a global commercial-vehicle manufacturer, running Windows and Linux estates, Active Directory at
-                  scale, virtualization and the automation around them.
+                  <strong className="font-semibold text-fg">vertex chaos</strong> is an infrastructure and automation consultancy founded by {site.owner}. The work draws on more
+                  than two decades inside large enterprises: Windows and Linux estates, Active Directory at scale,
+                  virtualization, and the automation that keeps them running.
                 </p>
                 <p>
-                  <strong className="font-semibold text-fg">vertex chaos</strong> brings that experience to organizations that don&apos;t have a dedicated infrastructure team,
-                  as clearly scoped projects or ongoing support. I work in English and Spanish, from {site.location}.
+                  That experience is delivered to organizations without a dedicated infrastructure team, as clearly
+                  scoped projects or ongoing support, in English or Spanish, from {site.location}.
                 </p>
               </div>
-              <dl className="mt-8 grid grid-cols-2 gap-4">
-                {[
-                  ["22+", "years in infrastructure"],
-                  ["100%", "Upwork Job Success"],
-                  ["EN / ES", "native in both"],
-                  ["Top Rated", "on Upwork"],
-                ].map(([v, k]) => (
-                  <div key={k} className={cn(card, "p-4")}>
-                    <dt className="sr-only">{k}</dt>
-                    <dd>
-                      <span className="block font-mono text-2xl font-medium text-fg">{v}</span>
-                      <span className="mt-1 block text-sm text-fg-subtle" aria-hidden="true">{k}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </div>
-
-            <div className="space-y-4">
-              <div className={cn(card, "p-2")}>
-                <h3 className={cn(label, "px-4 pb-2 pt-4")}>Career</h3>
-                <ol>
-                  {career.map((c) => (
-                    <li key={c.org} className="border-t border-line px-4 py-4 first:border-t-0">
-                      <p className="font-medium text-fg">{c.org}</p>
-                      {c.roles.map((r) => (
-                        <p key={r} className="mt-0.5 text-sm text-fg-muted">{r}</p>
-                      ))}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className={cn(card, "p-6")}>
-                  <h3 className={label}>Education</h3>
-                  <p className="mt-3 font-medium text-fg">Bachelor of Engineering, Electronic Engineering</p>
-                  <p className="mt-1 text-sm text-fg-muted">Universidad del Valle de Atemajac</p>
+            <dl className="grid grid-cols-2 gap-4">
+              {[
+                ["22+", "years in infrastructure"],
+                ["100%", "Upwork Job Success"],
+                ["EN / ES", "native in both"],
+                ["Top Rated", "on Upwork"],
+              ].map(([v, k]) => (
+                <div key={k} className={cn(card, "p-6")}>
+                  <dt className="sr-only">{k}</dt>
+                  <dd>
+                    <span className="block font-mono text-3xl font-medium text-fg">{v}</span>
+                    <span className="mt-1 block text-sm text-fg-subtle" aria-hidden="true">{k}</span>
+                  </dd>
                 </div>
-                <div className={cn(card, "p-6")}>
-                  <h3 className={label}>Certification</h3>
-                  <p className="mt-3 font-medium text-fg">Microsoft Azure Fundamentals</p>
-                  <p className="mt-1 text-sm text-fg-muted">AZ-900, 2025</p>
-                </div>
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
         </section>
 
