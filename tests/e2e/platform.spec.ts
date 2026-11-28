@@ -130,3 +130,16 @@ test("legacy URLs from the old site redirect temporarily to the right section", 
     expect(loc.pathname + loc.hash, from).toBe(to);
   }
 });
+
+test("built assets contain no email addresses, rates or prices", async () => {
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const walk = (d: string): string[] =>
+    readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+  for (const f of walk("dist").filter((f) => /\.(html|js|txt|json|xml)$/.test(f))) {
+    const s = readFileSync(f, "utf8");
+    expect(s, f).not.toMatch(/[\w.+-]+@vertexchaos\.com/i);
+    expect(s, f).not.toMatch(/\$\d+(\.\d+)?\/hr/);
+    expect(s, f).not.toMatch(/\bprice\s*:\s*\d|\$\d{3,}/);
+  }
+});

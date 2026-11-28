@@ -61,11 +61,11 @@ test("Formspree validation error is shown in an alert and the form stays usable"
   await expect(page.getByLabel("Name")).toHaveValue("Test Person");
 });
 
-test("non-JSON server error falls back to a generic message with the email address", async ({ page }) => {
+test("non-JSON server error falls back to a generic message pointing to Upwork", async ({ page }) => {
   await page.route(FORMSPREE, (r) => r.fulfill({ status: 502, contentType: "text/html", body: "<h1>Bad gateway</h1>" }));
   await fill(page);
   await submit(page).click();
-  await expect(page.locator("#contact").getByRole("alert")).toContainText("automation@vertexchaos.com");
+  await expect(page.locator("#contact").getByRole("alert")).toContainText("message me on Upwork");
 });
 
 test("network failure shows an error", async ({ page }) => {

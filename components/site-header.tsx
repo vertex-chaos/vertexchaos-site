@@ -4,7 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { site } from "@/lib/site";
-import { ButtonLink } from "./button";
+import { HireMe } from "./hire-me";
 import { Logo } from "./logo";
 
 export function SiteHeader() {
@@ -30,9 +30,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href={site.cta.href} size="sm" className="hidden sm:inline-flex">
-            {site.cta.label}
-          </ButtonLink>
+          <HireMe compact className="hidden sm:inline-flex" />
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
@@ -64,9 +62,7 @@ export function SiteHeader() {
                     ))}
                   </ul>
                 </nav>
-                <ButtonLink href={site.cta.href} size="lg" className="mt-6 w-full" onClick={() => setOpen(false)}>
-                  {site.cta.label}
-                </ButtonLink>
+                <HireMe size="lg" className="mt-6 w-full" onClick={() => setOpen(false)} />
               </Dialog.Content>
             </Dialog.Portal>
           </Dialog.Root>
@@ -80,7 +76,7 @@ export function SiteHeader() {
             {site.nav.map((n) => (
               <li key={n.href}><a href={n.href} className="text-fg-muted">{n.label}</a></li>
             ))}
-            <li><a href={site.cta.href} className="text-brand">{site.cta.label}</a></li>
+            <li><a href={site.links.upwork} target="_blank" rel="noopener noreferrer" className="text-brand">{site.cta.label}</a></li>
           </ul>
         </nav>
       </noscript>

@@ -32,7 +32,7 @@ npm run test:e2e     # Playwright E2E against wrangler; needs dist/. Set PW_CHRO
 
 **Stack:** Next.js App Router with `output: "export"` (fully static, `distDir: "dist"`), React 19, Tailwind CSS v4 (`@tailwindcss/postcss`), Radix primitives, Geist fonts, lucide icons. FOSS dependencies only.
 
-**Single sources of truth:** `lib/site.ts` (brand, nav, links, email, Formspree id) and `lib/services.ts` (all packages and prices; drives services grid, pricing, contact form, JSON-LD).
+**Single sources of truth:** `lib/site.ts` (brand, nav, links, Formspree id) and `lib/services.ts` (all packages; drives services grid, packages section, contact form, JSON-LD). Both ship in the public JS bundle: never add prices, rates or email addresses. No email address may be shown on the site without the owner's approval (approved address: hello@vertexchaos.com). The brand is written lowercase: "vertex chaos", never "Vertex Chaos".
 
 **Design tokens:** `app/globals.css` `@theme` (dark-first; `bg-bg`, `bg-surface`, `border-line`, `text-fg`, `text-fg-muted`, `text-brand`, ...). Use tokens, not raw palette colors.
 

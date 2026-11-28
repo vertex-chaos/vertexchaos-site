@@ -1,16 +1,18 @@
 // Brand values, links and verifiable facts. Pages import from here; never hardcode.
+// Everything in this object ships in the public JS bundle. Do not add email addresses (owner approval
+// required; the approved address is hello@vertexchaos.com), rates or prices. Tests scan dist/ for both.
 export const site = {
-  name: "Vertex Chaos",
+  // Brand is always lowercase in copy: "vertex chaos". Never "Vertex Chaos".
+  name: "vertex chaos",
+  legalName: "vertex chaos llc",
   brand: "vertex_chaos",
   url: "https://vertexchaos.com",
   owner: "Jose Valdes",
   location: "Portland, OR",
-  email: "automation@vertexchaos.com",
-  rate: "$117.77/hr",
   formspreeId: "mqevnego",
   title: "Systems Architect & Automation Consultant",
   description:
-    "Vertex Chaos is the infrastructure consulting practice of Jose Valdes, a systems architect with 22+ years in enterprise Windows, Linux and cloud environments. Active Directory, Microsoft 365, PowerShell and Python automation, CI/CD and AI workflows, delivered as fixed-scope engagements.",
+    "vertex chaos is the infrastructure consulting practice of Jose Valdes, a systems architect with 22+ years in enterprise Windows, Linux and cloud environments. Active Directory, Microsoft 365, PowerShell and Python automation, CI/CD and AI workflows, delivered as fixed-scope engagements.",
   links: {
     github: "https://github.com/vertex-chaos",
     linkedin: "https://www.linkedin.com/in/javalace/",
@@ -23,7 +25,7 @@ export const site = {
     { label: "Packages", href: "/#packages" },
     { label: "FAQ", href: "/#faq" },
   ],
-  cta: { label: "Get in touch", href: "/#contact" },
+  // Header and footer call to action: links to site.links.upwork.
+  cta: { label: "Hire me on Upwork" },
 } as const;
 
-export const mailto = `mailto:${site.email}`;

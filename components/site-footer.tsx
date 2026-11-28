@@ -1,4 +1,5 @@
-import { site, mailto } from "@/lib/site";
+import { site } from "@/lib/site";
+import { HireMe } from "./hire-me";
 import { Logo } from "./logo";
 
 const columns = [
@@ -9,7 +10,6 @@ const columns = [
       { label: "Upwork", href: site.links.upwork, external: true },
       { label: "GitHub", href: site.links.github, external: true },
       { label: "LinkedIn", href: site.links.linkedin, external: true },
-      { label: "Email", href: mailto },
     ],
   },
   { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }] },
@@ -22,11 +22,9 @@ export function SiteFooter() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-fg-subtle">
-            Infrastructure and automation consulting by {site.owner}. Vertex Chaos LLC, {site.location}.
+            Infrastructure and automation consulting by {site.owner}. {site.legalName}, {site.location}.
           </p>
-          <a href={mailto} className="mt-4 inline-block font-mono text-sm text-fg-muted hover:text-brand">
-            {site.email}
-          </a>
+          <HireMe size="md" className="mt-6 flex w-fit" />
         </div>
         {columns.map((c) => (
           <div key={c.title}>
@@ -49,7 +47,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-5 py-6 font-mono text-xs text-fg-subtle sm:px-6">
-          © {new Date().getFullYear()} Vertex Chaos LLC
+          © {new Date().getFullYear()} <span className="font-semibold text-fg-muted">{site.legalName}</span>
         </p>
       </div>
     </footer>

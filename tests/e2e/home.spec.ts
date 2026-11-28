@@ -16,7 +16,7 @@ test.describe("home page", () => {
 
   test("SEO metadata is complete and absolute", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/Vertex Chaos/);
+    await expect(page).toHaveTitle(/vertex chaos/);
     const meta = (sel: string) => page.locator(sel).first().getAttribute("content");
     expect((await meta('meta[name="description"]'))!.length).toBeGreaterThan(80);
     expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toBe("https://vertexchaos.com");
@@ -162,4 +162,41 @@ test("no prices are published on the page or in structured data", async ({ page 
 test("primary calls to action invite contact, not commitment", async ({ page }) => {
   await page.goto("/");
   expect(await page.locator("body").innerText()).not.toMatch(/start a project/i);
+});
+
+test("header and footer carry a 'Hire me on Upwork' link to the clean profile URL", async ({ page, isMobile }) => {
+  const profile = /^https:\/\/www\.upwork\.com\/freelancers\/~[0-9a-f]+$/; // no tracking or query parameters
+  const check = async (link: import("@playwright/test").Locator) => {
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", profile);
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", /noopener/);
+  };
+  await page.goto("/");
+  const name = /Hire me on Upwork/;
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await check(page.getByRole("dialog").getByRole("link", { name }));
+    await page.keyboard.press("Escape");
+  } else {
+    await check(page.locator("header").getByRole("link", { name }));
+  }
+  await check(page.locator("footer").getByRole("link", { name }));
+});
+
+test("no email address is published anywhere (owner approval required)", async ({ page }) => {
+  for (const path of ["/", "/privacy", "/does-not-exist"]) {
+    await page.goto(path);
+    const html = await page.content();
+    expect(html).not.toMatch(/mailto:/i);
+    expect(html).not.toMatch(/[\w.+-]+@vertexchaos\.com/i);
+    expect(await page.locator("body").innerText()).not.toMatch(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+  }
+});
+
+test("brand is never title-cased as 'Vertex Chaos'", async ({ page }) => {
+  for (const path of ["/", "/privacy", "/does-not-exist"]) {
+    await page.goto(path);
+    expect(await page.content()).not.toContain("Vertex Chaos");
+  }
 });

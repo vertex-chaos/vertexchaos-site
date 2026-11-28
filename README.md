@@ -31,8 +31,8 @@ app/                 routes (App Router): page.tsx = home, privacy/, not-found.t
   globals.css        design tokens (@theme) and base styles
 components/          header (Radix Dialog mobile menu), footer, contact form, button, logo
 lib/
-  site.ts            brand, links, nav, contact email, Formspree id
-  services.ts        every package and price (single source of truth)
+  site.ts            brand, links, nav, Formspree id (no email addresses, no rates)
+  services.ts        every package (single source of truth; no prices)
   form.ts            contact form helpers
 public/
   _headers           security + cache headers for Cloudflare Pages
@@ -47,7 +47,7 @@ tests/e2e/           Playwright
 
 ## Common edits
 
-- **Change a package:** edit `lib/services.ts`. The packages section, contact form dropdown and JSON-LD read from it. Prices are kept in the data but are not published anywhere (a test enforces this); `formatPrice` is ready if that changes. Never rename an existing package `id` (it is used in `?service=` links).
+- **Change a package:** edit `lib/services.ts`. The packages section, contact form dropdown and JSON-LD read from it. Prices and rates are not stored in the code at all: everything in `lib/` ships in the public JS bundle, and a test scans `dist/` for prices and email addresses. Never rename an existing package `id` (it is used in `?service=` links).
 - **Change contact details or nav:** `lib/site.ts`.
 - **Add a page:** create `app/<route>/page.tsx` with a `metadata` export (title, description, `alternates.canonical`), add the route to `app/sitemap.ts`, remove any matching line in `public/_redirects`, add an E2E test.
 - **Colors and fonts:** tokens in `app/globals.css`. The contrast ratios are listed there; re-check them if you change a color.

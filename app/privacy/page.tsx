@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const UPDATED = "2026-11-27";
 
@@ -25,14 +25,13 @@ export default function Privacy() {
 
       <div className="mt-10 space-y-8 leading-relaxed text-fg-muted [&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-medium [&_h2]:text-fg [&_li]:mt-2 [&_strong]:font-medium [&_strong]:text-fg [&_ul]:list-disc [&_ul]:pl-5 [&_li::marker]:text-brand">
         <p>
-          This site is run by Vertex Chaos LLC. It is a static site with no accounts, no advertising and no tracking
+          This site is run by {site.legalName}. It is a static site with no accounts, no advertising and no tracking
           cookies. This page explains the little data it does handle.
         </p>
         <section>
           <h2>What is collected</h2>
           <ul>
             <li><strong>Contact form.</strong> The name, email address, selected package and message you submit. Nothing is sent until you press send.</li>
-            <li><strong>Email.</strong> If you write to <a className={a} href={mailto}>{site.email}</a>, your message and address are stored in that mailbox.</li>
             <li><strong>Analytics.</strong> Cloudflare Web Analytics counts page views (page, referrer, country, browser type). It sets no cookies and does not track you across sites.</li>
             <li><strong>Request logs.</strong> Cloudflare processes standard request data (IP address, user agent, URL, time) to serve the site and protect it from abuse.</li>
           </ul>
@@ -54,7 +53,7 @@ export default function Privacy() {
         </section>
         <section>
           <h2>Your rights</h2>
-          <p>To see, correct or delete what is held about you, email <a className={a} href={mailto}>{site.email}</a>. Requests are handled within 30 days.</p>
+          <p>To see, correct or delete what is held about you, send a request through the <a className={a} href="/#contact">contact form</a>. Requests are handled within 30 days.</p>
         </section>
         <section>
           <h2>Changes</h2>

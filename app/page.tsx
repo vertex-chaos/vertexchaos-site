@@ -3,7 +3,7 @@ import { ButtonLink } from "@/components/button";
 import { ContactForm } from "@/components/contact-form";
 import { JsonLd } from "@/components/json-ld";
 import { cn } from "@/lib/cn";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { contactHref, offerCatalog, serviceCategories } from "@/lib/services";
 
 /*
@@ -126,7 +126,7 @@ const faqs = [
   },
   {
     q: "Can we hire you through Upwork?",
-    a: "Yes. You can contract directly with Vertex Chaos LLC or through Upwork, whichever fits your procurement process.",
+    a: "Yes. You can contract directly with vertex chaos llc or through Upwork, whichever fits your procurement process.",
   },
   {
     q: "Do you work in Spanish?",
@@ -145,9 +145,8 @@ const jsonLd = {
       "@type": "ProfessionalService",
       "@id": `${site.url}/#business`,
       name: site.name,
-      legalName: "Vertex Chaos LLC",
+      legalName: site.legalName,
       url: site.url,
-      email: site.email,
       description: site.description,
       areaServed: "US",
       founder: { "@id": `${site.url}/#person` },
@@ -213,7 +212,7 @@ export default function Home() {
           </h1>
 
           <p className="motion-safe:animate-rise mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted [animation-delay:120ms] sm:text-xl">
-            Vertex Chaos is the consulting practice of {site.owner}, a systems architect with 22+ years in enterprise
+            <strong className="font-semibold text-fg">vertex chaos</strong> is the consulting practice of {site.owner}, a systems architect with 22+ years in enterprise
             Windows, Linux and cloud infrastructure. Active Directory, Microsoft 365, automation and CI/CD, delivered
             as fixed-scope engagements.
           </p>
@@ -306,7 +305,7 @@ export default function Home() {
                   scale, virtualization and the automation around them.
                 </p>
                 <p>
-                  Vertex Chaos brings that experience to organizations that don&apos;t have a dedicated infrastructure team,
+                  <strong className="font-semibold text-fg">vertex chaos</strong> brings that experience to organizations that don&apos;t have a dedicated infrastructure team,
                   as clearly scoped projects or ongoing support. I work in English and Spanish, from {site.location}.
                 </p>
               </div>
@@ -451,12 +450,6 @@ export default function Home() {
                 intro="Outline your environment and what you need. You'll get a reply by email with a recommended package or a scoped quote."
               />
               <dl className="mt-8 space-y-5 text-sm">
-                <div>
-                  <dt className={label}>Email</dt>
-                  <dd className="mt-1">
-                    <a href={mailto} className="font-mono text-fg hover:text-brand">{site.email}</a>
-                  </dd>
-                </div>
                 <div>
                   <dt className={label}>Helpful details</dt>
                   <dd className="mt-1 text-fg-muted">On-premises, hybrid or cloud; approximate user and server count; the main problem; any deadline.</dd>

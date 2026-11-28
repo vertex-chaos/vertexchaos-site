@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allPackages, categoryFromPrice, contactHref, formatPrice, offerCatalog, serviceCategories } from "@/lib/services";
+import { allPackages, contactHref, offerCatalog, serviceCategories } from "@/lib/services";
 
 describe("service data integrity", () => {
   it("has unique, URL-safe package ids", () => {
@@ -15,37 +15,15 @@ describe("service data integrity", () => {
     for (const c of cats) expect(reserved).not.toContain(c);
   });
 
-  it("every category has packages with positive integer prices and copy", () => {
+  it("every category has packages with copy and no price data", () => {
     for (const c of serviceCategories) {
       expect(c.packages.length).toBeGreaterThan(0);
       for (const p of c.packages) {
-        expect(Number.isInteger(p.price) && p.price > 0).toBe(true);
+        expect(Object.keys(p).some((k) => /price|rate|cost/i.test(k))).toBe(false);
         expect(p.title.trim()).not.toBe("");
         expect(p.body.trim().length).toBeGreaterThan(20);
       }
     }
-  });
-});
-
-describe("formatPrice", () => {
-  it.each([
-    [{ price: 199 }, "$199"],
-    [{ price: 1600, period: "month" as const }, "$1,600/mo"],
-    [{ price: 500, from: true }, "from $500"],
-    [{ price: 425, from: true, period: "month" as const }, "from $425/mo"],
-  ])("%o -> %s", (input, out) => expect(formatPrice(input)).toBe(out));
-});
-
-describe("categoryFromPrice", () => {
-  it("uses the lowest package price", () => {
-    const infra = serviceCategories.find((c) => c.id === "infrastructure")!;
-    expect(categoryFromPrice(infra)).toBe("from $199");
-    const ret = serviceCategories.find((c) => c.id === "retainers")!;
-    expect(categoryFromPrice(ret)).toBe("from $425/mo");
-  });
-
-  it("throws on an empty category instead of crashing the build obscurely", () => {
-    expect(() => categoryFromPrice({ ...serviceCategories[0], packages: [] })).toThrow(/no packages/);
   });
 });
 

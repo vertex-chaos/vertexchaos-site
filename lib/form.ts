@@ -13,7 +13,7 @@ export function serviceFromSearch(search: string): string | null {
 
 /** Human-readable error from a Formspree JSON error body. */
 export function formspreeError(body: unknown): string {
-  const fallback = "Something went wrong sending your message. Please email me directly instead.";
+  const fallback = "Something went wrong sending your message. Please try again, or message me on Upwork.";
   if (!body || typeof body !== "object" || !("errors" in body)) return fallback;
   const errors = (body as { errors?: unknown }).errors;
   if (!Array.isArray(errors)) return fallback;

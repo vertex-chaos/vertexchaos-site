@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { serviceCategories } from "@/lib/services";
 import { LIMITS, formspreeError, serviceFromSearch } from "@/lib/form";
-import { site, mailto } from "@/lib/site";
+import { site } from "@/lib/site";
 import { buttonStyles } from "./button";
 
 const field =
@@ -59,8 +59,8 @@ export function ContactForm() {
     } catch {
       setError(
         ctrl.signal.aborted
-          ? "The form service took too long to respond. Please try again, or email me directly."
-          : "Couldn't reach the form service. Check your connection, or email me directly.",
+          ? "The form service took too long to respond. Please try again, or message me on Upwork."
+          : "Couldn't reach the form service. Check your connection, or message me on Upwork.",
       );
       setStatus("error");
     } finally {
@@ -133,7 +133,7 @@ export function ContactForm() {
       {status === "error" && (
         <p role="alert" className="rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
           {error}{" "}
-          <a href={mailto} className="underline underline-offset-2">{site.email}</a>
+          <a href={site.links.upwork} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Message me on Upwork<span className="sr-only"> (opens in a new tab)</span></a>
         </p>
       )}
 
