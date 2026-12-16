@@ -59,8 +59,8 @@ export function ContactForm() {
     } catch {
       setError(
         ctrl.signal.aborted
-          ? "The form service took too long to respond. Please try again, or message me on Upwork."
-          : "Couldn't reach the form service. Check your connection, or message me on Upwork.",
+          ? "The form service took too long to respond. Please try again, or message us on Upwork."
+          : "Couldn't reach the form service. Check your connection, or message us on Upwork.",
       );
       setStatus("error");
     } finally {
@@ -72,7 +72,7 @@ export function ContactForm() {
     return (
       <div ref={successRef} tabIndex={-1} role="status" className="rounded-lg border border-brand/40 bg-brand/5 p-8 focus:outline-none">
         <p className="font-mono text-xs uppercase tracking-wider text-brand">Sent</p>
-        <h3 className="mt-2 text-xl font-medium text-fg">Thanks, I have your message.</h3>
+        <h3 className="mt-2 text-xl font-medium text-fg">Thanks, we have your message.</h3>
         <p className="mt-2 text-fg-muted">You&apos;ll get a reply by email.</p>
       </div>
     );
@@ -133,7 +133,7 @@ export function ContactForm() {
       {status === "error" && (
         <p role="alert" className="rounded-md border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger">
           {error}{" "}
-          <a href={site.links.upwork} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Message me on Upwork<span className="sr-only"> (opens in a new tab)</span></a>
+          <a href={site.links.upwork} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Message us on Upwork<span className="sr-only"> (opens in a new tab)</span></a>
         </p>
       )}
 

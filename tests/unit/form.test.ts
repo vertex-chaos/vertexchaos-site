@@ -16,6 +16,6 @@ describe("formspreeError", () => {
   });
   it.each([null, undefined, "x", 42, {}, { errors: "x" }, { errors: [] }, { errors: [{}, { message: "  " }] }])(
     "falls back for %j",
-    (body) => expect(formspreeError(body)).toMatch(/message me on Upwork/),
+    (body) => expect(formspreeError(body)).toMatch(/message us on Upwork/),
   );
 });

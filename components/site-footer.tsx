@@ -9,7 +9,6 @@ const columns = [
     links: [
       { label: "Upwork", href: site.links.upwork, external: true },
       { label: "GitHub", href: site.links.github, external: true },
-      { label: "LinkedIn", href: site.links.linkedin, external: true },
     ],
   },
   { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }] },

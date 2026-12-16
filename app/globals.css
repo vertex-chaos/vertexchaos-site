@@ -84,3 +84,22 @@
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
 }
+
+/* Blog article typography (content rendered from Markdown in content/blog). */
+@layer components {
+  .prose-vc { @apply text-[17px] leading-relaxed text-fg-muted; }
+  .prose-vc > * + * { margin-top: 1.25em; }
+  .prose-vc h2 { @apply mt-12 text-2xl font-medium tracking-tight text-fg; }
+  .prose-vc h3 { @apply mt-8 text-lg font-medium text-fg; }
+  .prose-vc h2 + *, .prose-vc h3 + * { margin-top: 0.75em; }
+  .prose-vc strong { @apply font-semibold text-fg; }
+  .prose-vc a { @apply text-brand underline underline-offset-2 hover:text-brand-strong; }
+  .prose-vc ul { @apply list-disc pl-6; }
+  .prose-vc ol { @apply list-decimal pl-6; }
+  .prose-vc li + li { margin-top: 0.4em; }
+  .prose-vc li::marker { @apply text-brand; }
+  .prose-vc :not(pre) > code { @apply rounded border border-line bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] text-fg; }
+  .prose-vc pre { @apply overflow-x-auto rounded-lg border border-line bg-surface p-4 font-mono text-[13px] leading-relaxed text-fg; }
+  .prose-vc pre code { overflow-wrap: normal; white-space: pre; }
+  .prose-vc blockquote { @apply border-l-2 border-brand pl-4 text-fg-muted; }
+}

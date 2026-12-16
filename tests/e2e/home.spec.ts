@@ -211,3 +211,12 @@ test("no résumé content: no career history, employers, education or certificat
     expect(html).not.toContain(s);
   }
 });
+
+test("site copy is in company voice and LinkedIn is not linked", async ({ page }) => {
+  for (const path of ["/", "/privacy"]) {
+    await page.goto(path);
+    const text = (await page.locator("body").innerText()).replace(/Hire me( on Upwork)?/g, "");
+    expect(text, path).not.toMatch(/\bI('m|'ve|'ll)?\b|\bmy\b|\bme\b/);
+    expect(await page.content(), path).not.toMatch(/linkedin/i);
+  }
+});

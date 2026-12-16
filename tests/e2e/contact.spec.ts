@@ -65,7 +65,7 @@ test("non-JSON server error falls back to a generic message pointing to Upwork",
   await page.route(FORMSPREE, (r) => r.fulfill({ status: 502, contentType: "text/html", body: "<h1>Bad gateway</h1>" }));
   await fill(page);
   await submit(page).click();
-  await expect(page.locator("#contact").getByRole("alert")).toContainText("message me on Upwork");
+  await expect(page.locator("#contact").getByRole("alert")).toContainText("message us on Upwork");
 });
 
 test("network failure shows an error", async ({ page }) => {

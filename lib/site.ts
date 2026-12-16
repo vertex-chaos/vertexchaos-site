@@ -15,7 +15,6 @@ export const site = {
     "vertex chaos is the infrastructure consulting practice of Jose Valdes, a systems architect with 22+ years in enterprise Windows, Linux and cloud environments. Active Directory, Microsoft 365, PowerShell and Python automation, CI/CD and AI workflows, delivered as fixed-scope engagements.",
   links: {
     github: "https://github.com/vertex-chaos",
-    linkedin: "https://www.linkedin.com/in/javalace/",
     upwork: "https://www.upwork.com/freelancers/~01cae463b2a11d1fcb",
   },
   nav: [
@@ -24,6 +23,7 @@ export const site = {
     { label: "About", href: "/#about" },
     { label: "Packages", href: "/#packages" },
     { label: "FAQ", href: "/#faq" },
+    { label: "Blog", href: "/blog" },
   ],
   // Header and footer call to action: links to site.links.upwork.
   cta: { label: "Hire me on Upwork" },

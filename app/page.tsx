@@ -104,7 +104,7 @@ const steps = [
   { title: "Scope", body: "You describe the environment and the problem. You receive a written scope with deliverables, timeline and a fixed quote." },
   { title: "Assess", body: "Read-only discovery first. Findings are documented before any change is proposed, so you can stop after the assessment." },
   { title: "Implement", body: "Changes are staged, tested first (-WhatIf, pilot OUs, non-production) and each one has a rollback plan." },
-  { title: "Hand over", body: "Scripts go into your repository, with a runbook your team can operate without me." },
+  { title: "Hand over", body: "Scripts go into your repository, with a runbook your team can operate without us." },
 ];
 
 const faqs = [
@@ -122,7 +122,7 @@ const faqs = [
   },
   {
     q: "Do you work in Spanish?",
-    a: "Yes. I'm a native speaker of both English and Spanish, and documentation can be delivered in either language.",
+    a: "Yes. Engagements run natively in English or Spanish, and all documentation can be delivered in either language.",
   },
   {
     q: "What happens after the engagement ends?",
@@ -151,7 +151,7 @@ const jsonLd = {
       jobTitle: site.title,
       worksFor: { "@id": `${site.url}/#business` },
       knowsLanguage: ["en", "es"],
-      sameAs: [site.links.linkedin, site.links.github, site.links.upwork],
+      sameAs: [site.links.github, site.links.upwork],
     },
     {
       "@type": "FAQPage",
@@ -345,7 +345,7 @@ export default function Home() {
             id="packages-h"
             kicker="Packages"
             title="Defined scope, defined deliverables"
-            intro="Each package has a fixed scope and a written deliverable. Request a quote, or describe something that doesn't fit and I'll scope it."
+            intro="Each package has a fixed scope and a written deliverable. Request a quote, or describe something that doesn't fit and we'll scope it."
           />
           <div className="mt-12 space-y-12">
             {serviceCategories.map((cat) => (
@@ -421,7 +421,6 @@ export default function Home() {
                   <dt className={label}>Also on</dt>
                   <dd className="mt-1 flex gap-4">
                     <a href={site.links.upwork} target="_blank" rel="noopener noreferrer" className="text-fg-muted hover:text-fg">Upwork</a>
-                    <a href={site.links.linkedin} target="_blank" rel="noopener noreferrer" className="text-fg-muted hover:text-fg">LinkedIn</a>
                     <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="text-fg-muted hover:text-fg">GitHub</a>
                   </dd>
                 </div>

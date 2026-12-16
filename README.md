@@ -33,6 +33,7 @@ components/          header (Radix Dialog mobile menu), footer, contact form, bu
 lib/
   site.ts            brand, links, nav, Formspree id (no email addresses, no rates)
   services.ts        every package (single source of truth; no prices)
+  blog.ts            loads content/blog/*.md at build time (frontmatter + marked)
   form.ts            contact form helpers
 public/
   _headers           security + cache headers for Cloudflare Pages
@@ -78,3 +79,4 @@ Cloudflare Web Analytics is enabled on the zone (auto-injected, cookieless); the
 - `docs/ai/PROJECT_INSTRUCTIONS.md`: canonical agent instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md` point to it)
 - `docs/project/decisions.md`: architecture decisions, including why Next.js and how the CSP works
 - `docs/business/`: offer, pricing, delivery checklist
+- **Add a blog post:** add `content/blog/<slug>.md` with JSON-valued frontmatter (`title`, `date` YYYY-MM-DD, `summary`, `tags`). It appears on `/blog`, in the sitemap and gets its own page. Never rename an existing slug: it is a public URL. Raw HTML in Markdown is dropped; write in company voice ("we").

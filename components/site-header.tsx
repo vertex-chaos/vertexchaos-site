@@ -17,7 +17,7 @@ export function SiteHeader() {
           <Logo />
         </a>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {site.nav.map((n) => (
               <li key={n.href}>
@@ -34,7 +34,7 @@ export function SiteHeader() {
 
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
-              className="grid h-9 w-9 place-items-center rounded-md border border-line text-fg-muted hover:text-fg md:hidden"
+              className="grid h-9 w-9 place-items-center rounded-md border border-line text-fg-muted hover:text-fg lg:hidden"
               aria-label="Open menu"
             >
               <Menu size={18} aria-hidden="true" />
@@ -71,7 +71,7 @@ export function SiteHeader() {
 
       {/* Without JavaScript the menu button can't open, so show the links inline on small screens. */}
       <noscript>
-        <nav aria-label="Main (no script)" className="border-t border-line md:hidden">
+        <nav aria-label="Main (no script)" className="border-t border-line lg:hidden">
           <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-4 gap-y-1 px-5 py-2 text-sm">
             {site.nav.map((n) => (
               <li key={n.href}><a href={n.href} className="text-fg-muted">{n.label}</a></li>

@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { ButtonLink } from "./button";
 
 type Props = Omit<React.ComponentProps<typeof ButtonLink>, "href" | "target" | "rel" | "children"> & {
-  /** Show "Hire me" below md (the accessible name stays "Hire me on Upwork"). Keeps the header from overflowing at 200% text. */
+  /** Show "Hire me" below lg (the accessible name stays "Hire me on Upwork"). Keeps the header from overflowing at 200% text. */
   compact?: boolean;
 };
 
@@ -16,7 +16,7 @@ export function HireMe({ size = "sm", compact = false, ...props }: Props) {
     <ButtonLink href={site.links.upwork} target="_blank" rel="noopener noreferrer" size={size} {...props}>
       {compact ? (
         <span>
-          Hire me<span className="max-md:sr-only"> on Upwork</span>
+          Hire me<span className="max-lg:sr-only"> on Upwork</span>
         </span>
       ) : (
         site.cta.label

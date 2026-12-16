@@ -90,7 +90,14 @@ test("robots.txt and sitemap.xml are valid and list only canonical pages", async
   expect(res.status()).toBe(200);
   const xml = await res.text();
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(urls).toEqual(["https://vertexchaos.com", "https://vertexchaos.com/privacy"]);
+  expect(urls).toEqual([
+    "https://vertexchaos.com",
+    "https://vertexchaos.com/blog",
+    "https://vertexchaos.com/blog/how-i-wire-claude-into-ops-workflows-with-n8n",
+    "https://vertexchaos.com/blog/what-802-1x-actually-breaks",
+    "https://vertexchaos.com/blog/powershell-whatif-the-safest-flag-you-never-use",
+    "https://vertexchaos.com/privacy",
+  ]);
   for (const u of urls) expect((await request.get(new URL(u).pathname || "/")).status()).toBe(200);
 });
 
@@ -120,7 +127,7 @@ test("fonts are self-hosted (no third-party requests besides analytics/forms)", 
 test("legacy URLs from the old site redirect temporarily to the right section", async ({ request }) => {
   const cases: [string, string][] = [
     ["/services", "/#packages"], ["/contact", "/#contact"], ["/about", "/#about"], ["/work", "/#work"],
-    ["/work/ad-migration-consolidation", "/#work"], ["/blog", "/"], ["/blog/what-802-1x-actually-breaks", "/"],
+    ["/work/ad-migration-consolidation", "/#work"],
     ["/thanks", "/"], ["/repos", "/"],
   ];
   for (const [from, to] of cases) {
