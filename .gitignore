@@ -3,3 +3,11 @@ dist/
 .astro/
 .DS_Store
 .env
+.next/
+.wrangler/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+graphify-out/.graphify_root
+graphify-out/.graphify_partition_cache.json

@@ -1,0 +1,427 @@
+{
+  "communities": {
+    "0": [
+      "eslint_config",
+      "eslint_config_config",
+      "package",
+      "package_dependencies",
+      "package_dependencies_class_variance_authority",
+      "package_dependencies_clsx",
+      "package_dependencies_geist",
+      "package_dependencies_lucide_react",
+      "package_dependencies_next",
+      "package_dependencies_radix_ui_react_dialog",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_dependencies_tailwind_merge",
+      "package_devdependencies",
+      "package_devdependencies_eslint",
+      "package_devdependencies_eslint_config_next",
+      "package_devdependencies_playwright_test",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_tailwindcss_postcss",
+      "package_devdependencies_types_node",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_typescript",
+      "package_devdependencies_wrangler",
+      "package_engines",
+      "package_engines_node",
+      "package_name",
+      "package_private",
+      "package_type",
+      "package_version",
+      "ref_class_variance_authority",
+      "ref_clsx",
+      "ref_eslint",
+      "ref_eslint_config_next",
+      "ref_geist",
+      "ref_lucide_react",
+      "ref_radix_ui_react_dialog",
+      "ref_react",
+      "ref_react_dom",
+      "ref_tailwind_merge",
+      "ref_tailwindcss",
+      "ref_tailwindcss_postcss",
+      "ref_types_node",
+      "ref_types_react",
+      "ref_types_react_dom",
+      "ref_typescript",
+      "ref_wrangler"
+    ],
+    "1": [
+      "app_not_found",
+      "app_not_found_metadata",
+      "app_not_found_notfound",
+      "app_page",
+      "app_page_categoryicon",
+      "app_page_facts",
+      "app_page_home",
+      "app_page_jsonld",
+      "app_page_lowestprice",
+      "app_page_results",
+      "app_page_sectionheading",
+      "app_page_stack",
+      "app_page_steps",
+      "components_button",
+      "components_button_buttonlink",
+      "components_button_buttonstyles",
+      "components_button_linkprops",
+      "components_contact_form",
+      "components_contact_form_contactform",
+      "components_contact_form_contactform_onsubmit",
+      "components_contact_form_status",
+      "components_json_ld",
+      "components_json_ld_jsonld",
+      "lib_cn",
+      "lib_cn_cn",
+      "lib_form",
+      "lib_form_formspreeerror",
+      "lib_form_limits",
+      "lib_form_servicefromsearch",
+      "lib_services",
+      "lib_services_allpackages",
+      "lib_services_categoryfromprice",
+      "lib_services_contacthref",
+      "lib_services_formatprice",
+      "lib_services_offercatalog",
+      "lib_services_servicecategories",
+      "lib_services_servicecategory",
+      "lib_services_servicepackage",
+      "lib_services_usd",
+      "tests_unit_form_test",
+      "tests_unit_services_test"
+    ],
+    "2": [
+      "app_globals",
+      "app_layout",
+      "app_layout_metadata",
+      "app_layout_rootlayout",
+      "app_layout_viewport",
+      "app_privacy_page",
+      "app_privacy_page_metadata",
+      "app_privacy_page_privacy",
+      "app_robots",
+      "app_robots_dynamic",
+      "app_robots_robots",
+      "app_sitemap",
+      "app_sitemap_dynamic",
+      "app_sitemap_routes",
+      "app_sitemap_sitemap",
+      "components_logo",
+      "components_logo_logo",
+      "components_site_footer",
+      "components_site_footer_columns",
+      "components_site_footer_sitefooter",
+      "components_site_header",
+      "components_site_header_siteheader",
+      "lib_site",
+      "lib_site_mailto",
+      "lib_site_site",
+      "next_config",
+      "next_config_config",
+      "ref_next"
+    ],
+    "3": [
+      "github_workflows_ci",
+      "github_workflows_ci_concurrency",
+      "github_workflows_ci_concurrency_cancel_in_progress",
+      "github_workflows_ci_concurrency_group",
+      "github_workflows_ci_jobs",
+      "github_workflows_ci_jobs_verify",
+      "github_workflows_ci_name",
+      "github_workflows_ci_on",
+      "github_workflows_ci_on_pull_request",
+      "github_workflows_ci_on_push",
+      "github_workflows_ci_permissions",
+      "github_workflows_ci_permissions_contents",
+      "github_workflows_ci_push_branches",
+      "github_workflows_ci_steps_if",
+      "github_workflows_ci_steps_name",
+      "github_workflows_ci_steps_run",
+      "github_workflows_ci_steps_uses",
+      "github_workflows_ci_steps_with",
+      "github_workflows_ci_verify_runs_on",
+      "github_workflows_ci_verify_steps",
+      "github_workflows_ci_verify_timeout_minutes",
+      "github_workflows_ci_with_cache",
+      "github_workflows_ci_with_name",
+      "github_workflows_ci_with_node_version_file",
+      "github_workflows_ci_with_path",
+      "github_workflows_ci_with_retention_days"
+    ],
+    "4": [
+      "package_devdependencies_vitest",
+      "ref_node_crypto",
+      "ref_node_fs",
+      "ref_node_path",
+      "ref_node_url",
+      "ref_vitest",
+      "scripts_csp",
+      "scripts_csp_applycsp",
+      "scripts_csp_executable_types",
+      "scripts_csp_inlinescripts",
+      "scripts_csp_lint",
+      "scripts_csp_meta_marker",
+      "scripts_csp_policy",
+      "scripts_csp_sha256",
+      "scripts_og",
+      "scripts_og_font",
+      "scripts_og_root",
+      "scripts_postbuild",
+      "scripts_postbuild_htmlfiles",
+      "scripts_postbuild_problems",
+      "tests_unit_csp_test",
+      "tests_unit_csp_test_page",
+      "vitest_config"
+    ],
+    "5": [
+      "tsconfig",
+      "tsconfig_compileroptions",
+      "tsconfig_compileroptions_allowjs",
+      "tsconfig_compileroptions_esmoduleinterop",
+      "tsconfig_compileroptions_incremental",
+      "tsconfig_compileroptions_isolatedmodules",
+      "tsconfig_compileroptions_jsx",
+      "tsconfig_compileroptions_lib",
+      "tsconfig_compileroptions_module",
+      "tsconfig_compileroptions_moduleresolution",
+      "tsconfig_compileroptions_noemit",
+      "tsconfig_compileroptions_paths",
+      "tsconfig_compileroptions_plugins",
+      "tsconfig_compileroptions_resolvejsonmodule",
+      "tsconfig_compileroptions_skiplibcheck",
+      "tsconfig_compileroptions_strict",
+      "tsconfig_compileroptions_target",
+      "tsconfig_exclude",
+      "tsconfig_include"
+    ],
+    "6": [
+      "github_dependabot",
+      "github_dependabot_groups_minor_and_patch",
+      "github_dependabot_groups_next_react",
+      "github_dependabot_groups_testing",
+      "github_dependabot_minor_and_patch_update_types",
+      "github_dependabot_next_react_patterns",
+      "github_dependabot_schedule_interval",
+      "github_dependabot_testing_patterns",
+      "github_dependabot_updates",
+      "github_dependabot_updates_directory",
+      "github_dependabot_updates_groups",
+      "github_dependabot_updates_open_pull_requests_limit",
+      "github_dependabot_updates_package_ecosystem",
+      "github_dependabot_updates_schedule",
+      "github_dependabot_version"
+    ],
+    "7": [
+      "github_workflows_automation_smoke",
+      "github_workflows_automation_smoke_jobs",
+      "github_workflows_automation_smoke_jobs_smoke",
+      "github_workflows_automation_smoke_name",
+      "github_workflows_automation_smoke_on",
+      "github_workflows_automation_smoke_on_workflow_dispatch",
+      "github_workflows_automation_smoke_permissions",
+      "github_workflows_automation_smoke_permissions_contents",
+      "github_workflows_automation_smoke_smoke_runs_on",
+      "github_workflows_automation_smoke_smoke_steps",
+      "github_workflows_automation_smoke_steps_name",
+      "github_workflows_automation_smoke_steps_run",
+      "github_workflows_automation_smoke_steps_uses",
+      "github_workflows_automation_smoke_steps_with",
+      "github_workflows_automation_smoke_with_persist_credentials"
+    ],
+    "8": [
+      "package_devdependencies_axe_core_playwright",
+      "playwright_config",
+      "ref_axe_core_playwright",
+      "ref_playwright_test",
+      "tests_e2e_contact_spec",
+      "tests_e2e_contact_spec_fill",
+      "tests_e2e_contact_spec_submit",
+      "tests_e2e_helpers",
+      "tests_e2e_helpers_sections",
+      "tests_e2e_helpers_watchconsole",
+      "tests_e2e_home_spec",
+      "tests_e2e_navigation_spec",
+      "tests_e2e_platform_spec"
+    ],
+    "9": [
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_check",
+      "package_scripts_dev",
+      "package_scripts_lint",
+      "package_scripts_preview",
+      "package_scripts_test",
+      "package_scripts_test_e2e",
+      "package_scripts_typecheck"
+    ],
+    "10": [
+      "postcss_config",
+      "postcss_config_config"
+    ],
+    "11": [
+      "scripts_verify"
+    ]
+  },
+  "cohesion": {
+    "0": 0.058279370952821465,
+    "1": 0.11219512195121951,
+    "2": 0.1349206349206349,
+    "3": 0.07692307692307693,
+    "4": 0.1383399209486166,
+    "5": 0.10526315789473684,
+    "6": 0.13333333333333333,
+    "7": 0.13333333333333333,
+    "8": 0.2692307692307692,
+    "9": 0.2222222222222222,
+    "10": 1.0,
+    "11": 1.0
+  },
+  "gods": [
+    {
+      "id": "tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "degree": 16
+    },
+    {
+      "id": "lib_site_site",
+      "label": "site",
+      "degree": 10
+    },
+    {
+      "id": "app_page_home",
+      "label": "Home()",
+      "degree": 9
+    },
+    {
+      "id": "components_button_buttonlink",
+      "label": "ButtonLink()",
+      "degree": 9
+    },
+    {
+      "id": "components_contact_form_contactform",
+      "label": "ContactForm()",
+      "degree": 9
+    },
+    {
+      "id": "lib_services_formatprice",
+      "label": "formatPrice()",
+      "degree": 9
+    },
+    {
+      "id": "ref_playwright_test",
+      "label": "@playwright/test",
+      "degree": 9
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 9
+    },
+    {
+      "id": "ref_next",
+      "label": "next",
+      "degree": 8
+    },
+    {
+      "id": "lib_cn_cn",
+      "label": "cn()",
+      "degree": 7
+    }
+  ],
+  "surprises": [
+    {
+      "source": "NotFound()",
+      "target": "ButtonLink()",
+      "source_files": [
+        "app/not-found.tsx",
+        "components/button.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; peripheral node `NotFound()` unexpectedly reaches hub `ButtonLink()`"
+    },
+    {
+      "source": "Home()",
+      "target": "ButtonLink()",
+      "source_files": [
+        "app/page.tsx",
+        "components/button.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "Home()",
+      "target": "ContactForm()",
+      "source_files": [
+        "app/page.tsx",
+        "components/contact-form.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "Home()",
+      "target": "JsonLd()",
+      "source_files": [
+        "app/page.tsx",
+        "components/json-ld.tsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "Home()",
+      "target": "cn()",
+      "source_files": [
+        "app/page.tsx",
+        "lib/cn.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `vitest` connect `CSP Postbuild Script` to `Runtime Dependencies & Lint`, `Home Page Components`?",
+      "why": "High betweenness centrality (0.100) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Runtime Dependencies & Lint` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.058279370952821465 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `@playwright/test` connect `Playwright E2E Tests` to `Runtime Dependencies & Lint`, `CSP Postbuild Script`?",
+      "why": "High betweenness centrality (0.073) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Home Page Components` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11219512195121951 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `next` connect `Root Layout & Metadata` to `Runtime Dependencies & Lint`, `Home Page Components`?",
+      "why": "High betweenness centrality (0.072) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Root Layout & Metadata` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1349206349206349 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `CI Verify Workflow` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.07692307692307693 - nodes in this community are weakly interconnected."
+    }
+  ]
+}
